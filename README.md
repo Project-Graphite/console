@@ -11,7 +11,7 @@ A web console for the Project Graphite VPS. It shows containers, images, volumes
 - Starts, stops and restarts containers, redeploys a project, and opens terminals and a host shell.
 - Collects every container's logs and keeps them for 7 days, with search.
 - Raises alerts on host load, stopped or unhealthy containers, missing backups and the Hub's health.
-- Owners also manage secrets, backups, volumes and what each member may change.
+- Owners also manage secrets and backups, browse volume files, and set what each member may change.
 - Shows the handbook from the `docs` repository.
 
 ## How it works
@@ -25,7 +25,7 @@ flowchart LR
     Server --> GitHub[GitHub: docs, releases, alert issues]
 ```
 
-The server reads Docker and the host, samples containers every 5 seconds, and keeps history in SQLite under `/data`. The React page is built with `@project-graphite/ui`. Cloudflare Access admits only organisation members, and GitHub sign-in names the user. Organisation admins are owners, and every other member can only change what an owner granted them on the Admin page.
+The server reads Docker and the host, samples host and containers every second, refreshes the container list every 5 seconds, and keeps 30 days of per-minute history in SQLite under `/data`. The React page is built with `@project-graphite/ui`. Cloudflare Access admits only organisation members, and GitHub sign-in names the user. Organisation admins are owners, and every other member can only change what an owner granted them on the Admin page.
 
 ## Run it
 
@@ -55,3 +55,4 @@ Other commands, from `app`: `npm run build`, `npm test`, `npm run lint`.
 | `compose.yaml` | local run against your own Docker |
 
 Part of [Project Graphite](https://project-graphite.com).
+
