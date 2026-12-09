@@ -4,11 +4,11 @@ import { Refusal } from './refusal.ts';
 
 const tagPattern = /^sha-[0-9a-f]{7,40}$/;
 const slugPattern = /^[a-z0-9-]+$/;
-let cached: { token: string; until: number } | undefined;
+const tokens = new Map<string, { token: string; until: number }>();
 
 function credentials() {
   if (!config.platformApp) {
-    throw new Refusal(503, 'Releases need PLATFORM_APP_CLIENT_ID and PLATFORM_APP_PRIVATE_KEY in the console env file.');
+    throw new Refusal(503, 'Releases and the handbook need PLATFORM_APP_CLIENT_ID and PLATFORM_APP_PRIVATE_KEY in the console env file.');
   }
   return config.platformApp;
 }
@@ -21,7 +21,7 @@ function appToken() {
   return `${unsigned}.${createSign('RSA-SHA256').update(unsigned).sign(privateKey, 'base64url')}`;
 }
 
-async function github<T>(path: string, token: string, method = 'GET', body?: unknown) {
+export async function github<T>(path: string, token: string, method = 'GET', body?: unknown) {
   const response = await fetch(`https://api.github.com${path}`, {
     method,
     headers: {
@@ -39,18 +39,23 @@ async function github<T>(path: string, token: string, method = 'GET', body?: unk
   return (await response.json()) as T;
 }
 
-async function token() {
+export async function repoToken(repo: string, contents: 'read' | 'write') {
+  const cached = tokens.get(`${repo}:${contents}`);
   if (cached && cached.until > Date.now() + 60_000) {
     return cached.token;
   }
   const jwt = appToken();
-  const { id } = await github<{ id: number }>(`/repos/${config.platformRepo}/installation`, jwt);
+  const { id } = await github<{ id: number }>(`/repos/${repo}/installation`, jwt);
   const created = await github<{ token: string; expires_at: string }>(`/app/installations/${id}/access_tokens`, jwt, 'POST', {
-    repositories: [config.platformRepo.split('/')[1]],
-    permissions: { contents: 'write' },
+    repositories: [repo.split('/')[1]],
+    permissions: { contents },
   });
-  cached = { token: created.token, until: Date.parse(created.expires_at) };
+  tokens.set(`${repo}:${contents}`, { token: created.token, until: Date.parse(created.expires_at) });
   return created.token;
+}
+
+function token() {
+  return repoToken(config.platformRepo, 'write');
 }
 
 export function parseValues(text: string) {
