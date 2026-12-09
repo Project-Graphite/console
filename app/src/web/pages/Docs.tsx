@@ -1,8 +1,7 @@
-import MuiLink from '@mui/material/Link';
 import { ErrorState, TextField } from '@project-graphite/ui';
 import { useEffect, useMemo, useState } from 'react';
 import type { DocPage } from '../api';
-import { render, sourceOf } from '../markdown';
+import { render } from '../markdown';
 import { usePoll } from '../usePoll';
 
 const sections: Record<string, string> = { '': 'Guides', reference: 'Reference', operations: 'Operations', plans: 'Plans' };
@@ -76,9 +75,6 @@ export function Docs({ path }: { path: string }) {
       {page && html ? (
         <article className="min-w-0 space-y-4">
           <div className="doc-body" dangerouslySetInnerHTML={{ __html: html }} />
-          <MuiLink className="mono-sm text-muted" href={sourceOf(page.path)} rel="noreferrer" target="_blank" underline="always">
-            Edit {page.path} on GitHub
-          </MuiLink>
         </article>
       ) : (
         <ErrorState title="No such page">{current} is not in the handbook.</ErrorState>

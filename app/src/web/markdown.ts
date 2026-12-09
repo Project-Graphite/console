@@ -1,14 +1,9 @@
 import { Marked } from 'marked';
 
-const source = 'https://github.com/project-graphite/docs/blob/main/';
 const entities: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
 function escape(text: string) {
   return text.replace(/[&<>"']/g, (character) => entities[character]);
-}
-
-export function sourceOf(path: string) {
-  return source + path;
 }
 
 function resolveLink(href: string, from: string, known: Set<string>) {
@@ -22,7 +17,7 @@ function resolveLink(href: string, from: string, known: Set<string>) {
     return { href: `#/docs/${from}`, external: false };
   }
   const path = decodeURIComponent(new URL(href.split('#')[0], `https://docs.invalid/${from}`).pathname.slice(1));
-  return known.has(path) ? { href: `#/docs/${path}`, external: false } : { href: sourceOf(path), external: true };
+  return known.has(path) ? { href: `#/docs/${path}`, external: false } : undefined;
 }
 
 function anchor(target: { href: string; external: boolean }, inner: string) {

@@ -1,39 +1,54 @@
 # Architecture
 
+Graphite Console is a single Node server that serves a React page, reads Docker and the host, and stores history in SQLite.
+
 ![The console container and what it talks to](images/architecture.png)
 
-## The server
+## Components
 
-`app/src/server/main.ts` starts a Node 24 HTTP server and a WebSocket server. Routes under `/api/` return JSON, `/ws/` carries terminals, logs and the host shell, `/open/<container>/<port>/` proxies to a container's port, and `/healthz` answers anyone. Everything else serves the built React page.
+| Component | Technology | Responsibility |
+| :--- | :--- | :--- |
+| Server (`app/src/server/main.ts`) | Node 24, `node:http`, `ws` | Serves `/api/`, `/ws/`, `/open/`, `/auth/`, `/healthz` and the built page. |
+| Page (`app/src/web/`) | React, MUI, `@project-graphite/ui`, Vite, Tailwind | Renders every screen. |
+| Terminals | xterm.js, WebSocket, Docker exec | Container terminals and the host shell. |
+| Stores | SQLite (`node:sqlite`) | Metrics, access and alerts. |
+| Secret store | AES-256-GCM | Project secrets with every version. |
+| Docker client | Docker Engine API over a Unix socket | Containers, images, volumes, networks, logs, exec and disk usage. |
 
-## What it reads
+## Data sources
 
 | Source | Used for |
 | :--- | :--- |
-| Docker Engine API over `/var/run/docker.sock` | containers, images, volumes, networks, logs, exec sessions and disk usage |
-| `/proc` | host CPU, memory, swap and disk |
-| The host's files under `HOST_ROOT` (`/proc/1/root`) | each project's applied `compose.yaml` and values, and volume contents |
-| GitHub | sign-in, organisation roles and members, the handbook from the docs repository, platform releases |
-| Sablier | waking a sleeping project |
+| Docker Engine API over `DOCKER_SOCKET` | Containers, images, volumes, networks, logs, exec sessions, disk usage. |
+| `/proc` | Host CPU, memory, swap and disk. |
+| `HOST_ROOT` (`/proc/1/root`) | Each project's applied `compose.yaml` and values, volume contents and backup files. |
+| GitHub | Sign-in, organisation roles and members, the handbook, platform releases and alert issues. |
+| Sablier (`SABLIER_URL`) | Waking a sleeping project. |
+| The Hub | Readiness and request metrics for the Hub alert rules. |
 
-## What it stores
+## Storage
 
-| File | Holds |
+| Store | Holds |
 | :--- | :--- |
-| `metrics.db` | 30 days of per-minute usage history for the host and every container |
-| `access.db` | each member's access scopes and when they last signed in |
-| `alerts.db` | alert history, kept 30 days, and the alert rules |
-| the secret store | project secrets, encrypted with AES-256-GCM, with every version |
-| the logs directory | stored container logs, kept `LOGS_KEEP_DAYS` days |
+| `metrics.db` in `DATA_DIR` | 30 days of per-minute usage history for the host and every container. |
+| `access.db` in `DATA_DIR` | Each member's access scopes and last sign-in. |
+| `alerts.db` in `DATA_DIR` | Alert history (30 days) and the alert rules. |
+| The secret store | Project secrets, encrypted with AES-256-GCM, with every version. |
+| `LOGS_DIR` | Stored container logs, kept `LOGS_KEEP_DAYS` days. |
 
-## Terminals and the host shell
+## Data flow
 
-A container terminal is an xterm.js session over a WebSocket into a Docker exec session. The host shell is an exec into the console's own container that runs `nsenter` into the host's PID 1. That is why the container runs privileged with `pid: host`. A guard script on the host blocks commands that could take down the VPS or the console. Members with shell access get an operator account with limited `sudo`; owners can open a root shell.
+1. The browser reaches the server through Cloudflare Access.
+2. The server verifies the Access token, then the GitHub session.
+3. The server samples the host and every container every second and refreshes the container list every 5 seconds.
+4. Per-minute samples go to `metrics.db`. Container logs go to `LOGS_DIR`.
+5. The alert engine evaluates the rules against the samples and delivers alerts to GitHub and email.
+6. The page reads state from `/api/` and live updates from `/api/live`.
 
-## Releases and the platform
+## Host shell
 
-The Release panel on a project page lets an owner pick an earlier image tag or disable the project. The console does this by committing to the platform repository as the platform GitHub App, so the deployment still goes through the normal Deploy workflow.
+The host shell is an exec into the console's own container that runs `nsenter` into the host's PID 1. That is why the container runs privileged with `pid: host`.
 
-## Redeploys
+## Redeploy hints
 
-When a secret changes after a project was last deployed, the console lists the changes as a redeploy reason on the Overview and the project page, so nobody forgets to roll it out.
+When a secret changes after a project was last deployed, the console lists the changes as a redeploy reason on the Overview and the project page.
