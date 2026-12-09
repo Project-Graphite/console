@@ -1,6 +1,6 @@
 import { config } from './config.ts';
 
-export interface DocPage {
+interface DocPage {
   path: string;
   title: string;
   markdown: string;

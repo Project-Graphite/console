@@ -7,7 +7,7 @@ import { config } from './config.ts';
 import { docker } from './docker.ts';
 import { Refusal } from './refusal.ts';
 
-export const volumePattern = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$/;
+const volumePattern = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$/;
 
 function check(name: string) {
   if (!volumePattern.test(name)) {

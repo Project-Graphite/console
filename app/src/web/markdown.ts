@@ -11,7 +11,7 @@ export function sourceOf(path: string) {
   return source + path;
 }
 
-export function resolveLink(href: string, from: string, known: Set<string>) {
+function resolveLink(href: string, from: string, known: Set<string>) {
   if (/^(https?|mailto):/i.test(href)) {
     return { href, external: true };
   }

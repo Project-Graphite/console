@@ -1,7 +1,7 @@
 import { TagChip, type TagColor } from '@project-graphite/ui';
 import type { ReactNode } from 'react';
 
-export interface Stat {
+interface Stat {
   label: string;
   value: ReactNode;
   detail?: ReactNode;

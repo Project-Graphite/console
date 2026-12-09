@@ -111,7 +111,7 @@ export class Demuxer {
   }
 }
 
-export interface LogLine {
+interface LogLine {
   stream: 'stdout' | 'stderr';
   time: string;
   text: string;

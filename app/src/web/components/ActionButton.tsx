@@ -2,7 +2,7 @@ import Tooltip from '@mui/material/Tooltip';
 import { Button, type ButtonVariant } from '@project-graphite/ui';
 import { useEffect, useState } from 'react';
 
-export interface ActionLabels {
+interface ActionLabels {
   idle: string;
   busy: string;
   done: string;

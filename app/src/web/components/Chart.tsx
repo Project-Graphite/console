@@ -5,7 +5,7 @@ const palette = ['#6a9eea', '#5fbf7f', '#e0915a', '#a388e8', '#4fb8b0', '#e07fb5
 const height = 180;
 const pad = { top: 10, right: 10, bottom: 22, left: 58 };
 
-export interface ChartProps {
+interface ChartProps {
   label: string;
   series: Series[];
   metric: Metric;

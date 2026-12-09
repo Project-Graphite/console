@@ -6,7 +6,7 @@ import { Demuxer, docker, LogLines, stream } from './docker.ts';
 import { resumeAfter } from './terminal.ts';
 
 export const levels = ['error', 'warning', 'info', 'debug'] as const;
-export type Level = (typeof levels)[number];
+type Level = (typeof levels)[number];
 const day = 86_400_000;
 const longest = 8192;
 
@@ -18,7 +18,7 @@ export function levelOf(text: string): Level {
   return 'info';
 }
 
-export interface StoredLine {
+interface StoredLine {
   id: number;
   at: number;
   time: string;
@@ -30,7 +30,7 @@ export interface StoredLine {
   text: string;
 }
 
-export interface LogQuery {
+interface LogQuery {
   projects?: string[];
   containers?: string[];
   streams?: string[];

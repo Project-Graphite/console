@@ -7,7 +7,7 @@ import { pipeline } from 'node:stream/promises';
 import { config } from './config.ts';
 import { Refusal } from './refusal.ts';
 
-export interface BackupItem {
+interface BackupItem {
   path: string;
   kind: 'postgres' | 'volume';
   bytes: number;
@@ -16,7 +16,7 @@ export interface BackupItem {
   sqlite?: string[];
 }
 
-export interface BackupSummary {
+interface BackupSummary {
   project: string;
   stamp: string;
   started: string;
@@ -29,7 +29,7 @@ export interface BackupSummary {
   items: BackupItem[];
 }
 
-export interface BackupRequest {
+interface BackupRequest {
   id: string;
   action: 'run' | 'verify' | 'restore';
   project: string;
@@ -40,7 +40,7 @@ export interface BackupRequest {
   at?: string;
 }
 
-export interface Schedule {
+interface Schedule {
   enabled: boolean;
   everyHours: number;
   hour: number;
@@ -48,7 +48,7 @@ export interface Schedule {
 }
 
 export const defaultSchedule: Schedule = { enabled: true, everyHours: 24, hour: 3, keepDays: 14 };
-export const periods = [1, 2, 3, 4, 6, 8, 12, 24, 48, 72, 168];
+const periods = [1, 2, 3, 4, 6, 8, 12, 24, 48, 72, 168];
 
 export function nextRun(schedule: Schedule, now: number) {
   const period = schedule.everyHours * 3600_000;
@@ -80,11 +80,11 @@ function missing(error: NodeJS.ErrnoException) {
 }
 
 export const projectPattern = /^[a-z0-9][a-z0-9_-]*$/;
-export const stampPattern = /^\d{8}T\d{6}Z$/;
+const stampPattern = /^\d{8}T\d{6}Z$/;
 const hour = 3600_000;
 const states: Record<string, BackupRequest['state']> = { request: 'waiting', running: 'running', result: 'done' };
 
-export function backupRoot(root = config.hostRoot) {
+function backupRoot(root = config.hostRoot) {
   return path.join(root, 'var/lib/graphite/backups');
 }
 
@@ -114,7 +114,7 @@ export async function listBackups(root = backupRoot()) {
   );
 }
 
-export function stampTime(stamp: string) {
+function stampTime(stamp: string) {
   return Date.parse(`${stamp.slice(0, 4)}-${stamp.slice(4, 6)}-${stamp.slice(6, 8)}T${stamp.slice(9, 11)}:${stamp.slice(11, 13)}:${stamp.slice(13, 15)}Z`);
 }
 
