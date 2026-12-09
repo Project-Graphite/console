@@ -1,4 +1,5 @@
 import { config } from './config.ts';
+import { github, repoToken } from './platform.ts';
 
 interface DocPage {
   path: string;
@@ -8,14 +9,6 @@ interface DocPage {
 
 const ttl = 5 * 60 * 1000;
 let cached: { at: number; pages: DocPage[] } | undefined;
-
-async function text(url: string) {
-  const response = await fetch(url, { headers: { 'User-Agent': 'project-graphite-console' }, signal: AbortSignal.timeout(10_000) });
-  if (!response.ok) {
-    throw new Error(`${url} answered ${response.status}`);
-  }
-  return response.text();
-}
 
 export function order(paths: string[], readme: string) {
   const linked = [...readme.matchAll(/\]\((?:\.\/)?([^)#\s]+\.md)(?:#[^)]*)?\)/g)].map((match) => match[1]);
@@ -28,14 +21,21 @@ export function titleOf(path: string, markdown: string) {
 }
 
 async function load() {
-  const { tree } = JSON.parse(await text(`https://api.github.com/repos/${config.docsRepo}/git/trees/main?recursive=1`)) as {
-    tree: { path: string; type: string }[];
-  };
-  const paths = tree.filter((entry) => entry.type === 'blob' && entry.path.endsWith('.md') && !entry.path.startsWith('.github/')).map((entry) => entry.path);
+  const auth = await repoToken(config.docsRepo, 'read');
+  const { tree } = await github<{ tree: { path: string; type: string; sha: string }[] }>(`/repos/${config.docsRepo}/git/trees/main?recursive=1`, auth);
+  const blobs = tree.filter((entry) => entry.type === 'blob' && entry.path.endsWith('.md') && !entry.path.startsWith('.github/'));
   const sources = new Map(
-    await Promise.all(paths.map(async (path) => [path, await text(`https://raw.githubusercontent.com/${config.docsRepo}/main/${path}`)] as const)),
+    await Promise.all(
+      blobs.map(async ({ path, sha }) => {
+        const { content } = await github<{ content: string }>(`/repos/${config.docsRepo}/git/blobs/${sha}`, auth);
+        return [path, Buffer.from(content, 'base64').toString('utf8')] as const;
+      }),
+    ),
   );
-  return order(paths, sources.get('README.md') ?? '').map((path) => ({ path, title: titleOf(path, sources.get(path)!), markdown: sources.get(path)! }));
+  return order(
+    blobs.map(({ path }) => path),
+    sources.get('README.md') ?? '',
+  ).map((path) => ({ path, title: titleOf(path, sources.get(path)!), markdown: sources.get(path)! }));
 }
 
 export async function docs() {
