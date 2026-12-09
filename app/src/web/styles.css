@@ -12,8 +12,7 @@
   .overflow-auto,
   .overflow-y-auto,
   .overflow-scroll,
-  .overflow-y-scroll,
-  .log-frame {
+  .overflow-y-scroll {
     scrollbar-gutter: stable;
   }
 
@@ -114,9 +113,5 @@
 
   .doc-body hr {
     @apply my-6 border-line;
-  }
-
-  .log-frame {
-    @apply max-h-[28rem] overflow-auto rounded-xl border border-line bg-black p-3 font-mono text-xs leading-relaxed text-ink;
   }
 }

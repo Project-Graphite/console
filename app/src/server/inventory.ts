@@ -59,7 +59,7 @@ function view(container: DockerContainer): ContainerView {
   };
 }
 
-export function withLive(view: ContainerView, live: ContainerLive | undefined): ContainerView {
+function withLive(view: ContainerView, live: ContainerLive | undefined): ContainerView {
   return view.state === 'running' && live ? { ...view, cpu: live.cpu, memory: live.memory, memoryLimit: live.memoryLimit } : view;
 }
 

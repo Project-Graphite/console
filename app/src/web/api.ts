@@ -73,7 +73,7 @@ export interface Host {
   swap: Usage;
 }
 
-export interface RedeployReason {
+interface RedeployReason {
   name: string;
   action: string;
   login: string;
@@ -111,7 +111,7 @@ export interface BackupSummary {
   items: { path: string; kind: 'postgres' | 'volume'; bytes: number; sqlite?: string[] }[];
 }
 
-export interface BackupRequest {
+interface BackupRequest {
   id: string;
   action: 'run' | 'verify' | 'restore';
   project: string;
@@ -183,7 +183,7 @@ export interface Traffic {
   write: number;
 }
 
-export interface ContainerLive extends Traffic {
+interface ContainerLive extends Traffic {
   project: string;
   cpu: number;
   cpuLimit: number | null;
@@ -207,7 +207,6 @@ export interface Series {
 }
 
 export const ranges = ['1h', '5h', '1d', '7d', '30d'] as const;
-export type Range = (typeof ranges)[number];
 
 export interface HistoryData {
   span: number;

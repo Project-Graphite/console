@@ -5,11 +5,11 @@ import { DatabaseSync } from 'node:sqlite';
 import { Refusal } from './refusal.ts';
 
 export const projectPattern = /^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
-export const namePattern = /^[A-Z_][A-Z0-9_]*$/;
+const namePattern = /^[A-Z_][A-Z0-9_]*$/;
 const types = ['secure', 'plain'] as const;
-export type SecretType = (typeof types)[number];
+type SecretType = (typeof types)[number];
 
-export interface Key {
+interface Key {
   id: string;
   key: Buffer;
 }

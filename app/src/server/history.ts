@@ -28,7 +28,7 @@ export interface Sample {
   io: number;
 }
 
-export interface Point {
+interface Point {
   at: number;
   cpu: number;
   cpuPeak: number;

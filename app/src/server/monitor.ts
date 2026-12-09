@@ -22,7 +22,7 @@ const duration = (rule: Rule) => rule.minutes * 60_000;
 const ratio = (usage: { used: number; total: number }) => (usage.total > 0 ? (100 * usage.used) / usage.total : 0);
 const megabytes = (value: number) => `${Math.round(value / 1048576)} MB`;
 
-export function completed(container: ContainerView) {
+function completed(container: ContainerView) {
   return container.state === 'exited' && container.status.startsWith('Exited (0)') && !container.sleeps;
 }
 

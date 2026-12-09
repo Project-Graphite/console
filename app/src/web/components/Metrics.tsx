@@ -9,7 +9,7 @@ import { Segmented } from './Segmented';
 const options = ['live', ...ranges] as const;
 type Option = (typeof options)[number];
 
-export type LiveTargets = 'host' | { name: string; label: string }[];
+type LiveTargets = 'host' | { name: string; label: string }[];
 
 export function Metrics({ query, live, cpuMax, memoryMax }: { query: string; live: LiveTargets; cpuMax?: number; memoryMax?: number }) {
   const [range, setRange] = useState<Option>(() => {

@@ -11,7 +11,7 @@ const word = '(^|[;&|("\'`] *|(sudo|exec|nohup|time|env|xargs) +([^ ]+ +)*)';
 const kept = '(etc/graphite|srv/graphite|var/lib/graphite|var/lib/docker)';
 const end = '([ "\'`;&|)]|$)';
 
-export const blocked = [
+const blocked = [
   String.raw`${word}rm +(-[A-Za-z-]+ +)*(/|/\*|/(bin|boot|etc|home|lib|lib64|opt|root|sbin|srv|usr|var)/?)${end}`,
   String.raw`${word}(rm|mv|shred|truncate|chmod|chown|chattr) +.*/${kept}(/|${end})`,
   String.raw`> */${kept}/`,
