@@ -33,7 +33,7 @@ The server reads Docker and the host, samples host and containers every second, 
 docker compose up --build
 ```
 
-Open http://localhost:3000. Locally there is no sign-in: `DEV_LOGIN` names the user and `DEV_ROLE=member` shows a member's view. The container is privileged and talks to your own Docker, so its actions affect your machine.
+Open http://localhost:3000. Only this machine can reach it, because locally there is no sign-in: `DEV_LOGIN` names the user and `DEV_ROLE=member` shows a member's view. The container is privileged and talks to your own Docker, so its actions affect your machine.
 
 For hot reload, keep that container running and serve the page from your machine:
 

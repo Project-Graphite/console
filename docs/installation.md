@@ -30,7 +30,7 @@ This page describes how to run Graphite Console locally against your own Docker 
 
 3. Open `http://localhost:3000`.
 
-`compose.yaml` builds `app/`, mounts `/var/run/docker.sock` and a `data` volume, publishes port 3000 and runs the container privileged with `pid: host`, as in production. It sets `NODE_ENV=development`, so Cloudflare Access and GitHub sign-in are off. `DEV_LOGIN` (default `local-owner`) names the user. `DEV_ROLE=member` shows a member's view instead of an owner's.
+`compose.yaml` builds `app/`, mounts `/var/run/docker.sock` and a `data` volume, publishes port 3000 on `127.0.0.1` only and runs the container privileged with `pid: host`, as in production. It sets `NODE_ENV=development`, so Cloudflare Access and GitHub sign-in are off. `DEV_LOGIN` (default `local-owner`) names the user. `DEV_ROLE=member` shows a member's view instead of an owner's.
 
 ```bash
 DEV_ROLE=member docker compose up --build
