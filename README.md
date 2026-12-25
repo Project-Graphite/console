@@ -1,8 +1,22 @@
-# Graphite Console
+<p align="center"><img src=".images/icon.png" width="96" alt="Graphite Console"></p>
 
-A web console for the Project Graphite VPS. It shows containers, images, volumes, usage, logs and alerts, and lets the team start, stop, redeploy and open terminals, all from one page. It runs at https://console.project-graphite.com behind Cloudflare Access.
+<h1 align="center">Graphite Console</h1>
 
-![The Overview page, drawn with sample data](.images/overview.svg)
+<p align="center">One page for the server that runs Project Graphite.<br>Only members can open it, but anyone can read the code.</p>
+
+<p align="center">
+  <img src=".images/overview.svg" width="900" alt="The Overview page, drawn with sample data: processor, memory, swap and disk, a chart of the last day and a list of projects">
+</p>
+
+Once I was running our server myself, every question about it meant another SSH session. What's using all the memory?
+What did that container say before it stopped? Was last night's backup any good?
+
+So this is the page I wanted instead. It says how the server is doing, and the team can restart a container, redeploy a
+project or open a terminal from the same place.
+
+It runs at [console.project-graphite.com](https://console.project-graphite.com) behind Cloudflare Access, and the
+picture is drawn with sample data. The details are in [the docs](docs/README.md), and there's more about it on
+[project-graphite.com/console](https://project-graphite.com/console).
 
 ## What it does
 
@@ -55,4 +69,3 @@ Other commands, from `app`: `npm run build`, `npm test`, `npm run lint`.
 | `compose.yaml` | local run against your own Docker |
 
 Part of [Project Graphite](https://project-graphite.com).
-
