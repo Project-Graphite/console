@@ -177,7 +177,7 @@ function SecretSheet({ prefix, secret, onClose, onSaved }: { prefix: string; sec
             />
             {names && target && <p className="mono-sm break-all">Creates {names.map((name) => `/${target[1]}/${name}`).join(', ')}</p>}
             <Button disabled={busy} onClick={() => importLines(!names)} variant="primary">
-              {names ? `Create ${names.length} secrets` : 'Review'}
+              {names ? `Create ${names.length} secret${names.length === 1 ? '' : 's'}` : 'Review'}
             </Button>
           </>
         )}
@@ -218,7 +218,7 @@ export function SecretList({ project, framed = true }: { project?: string; frame
   const toggle = (path: string) => setSelected(selected.includes(path) ? selected.filter((entry) => entry !== path) : [...selected, path]);
   const copy = () =>
     navigator.clipboard.writeText(selected.join('\n')).then(
-      () => setMessage(`Copied ${selected.length} names.`),
+      () => setMessage(`Copied ${selected.length} name${selected.length === 1 ? '' : 's'}.`),
       (reason: Error) => setMessage(reason.message),
     );
   const remove = async () => {
@@ -335,8 +335,8 @@ export function SecretList({ project, framed = true }: { project?: string; frame
         />
       )}
       {deleting && (
-        <ConfirmDialog confirmLabel="Delete" onClose={() => setDeleting(false)} onConfirm={remove} title={`Delete ${selected.length} secrets?`} tone="danger">
-          {selected.join(', ')} leave the store and the project's env file. A running project keeps its values until it redeploys.
+        <ConfirmDialog confirmLabel="Delete" onClose={() => setDeleting(false)} onConfirm={remove} title={`Delete ${selected.length} secret${selected.length === 1 ? '' : 's'}?`} tone="danger">
+          Removes {selected.join(', ')} from the store and the project's env file, with all history. A running project keeps what it has until it redeploys.
         </ConfirmDialog>
       )}
     </section>

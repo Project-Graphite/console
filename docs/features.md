@@ -20,12 +20,11 @@ The server samples the host and every container every second and refreshes the c
 
 ## Containers and projects
 
-A project groups containers by Compose project. A member with `project:<slug>` access can start, stop and restart its containers, redeploy it, wake it when it sleeps and open its terminals and ports.
+A project groups containers by Compose project. A member with `project:<slug>` access can start, stop and restart its containers, redeploy it and open its terminals and ports.
 
 | Action | Behaviour |
 | :--- | :--- |
 | Start, stop, restart | Calls the Docker Engine API for one container. |
-| Wake | Asks Sablier to start a sleeping project for 30 minutes (waits up to 2 minutes). |
 | Redeploy | Starts a redeploy of the project. |
 | Open port | Proxies `/open/<container>/<port>/` to the container's port. |
 
@@ -35,7 +34,7 @@ A container terminal is an xterm.js session over a WebSocket into a Docker exec 
 
 ## Images and volumes
 
-The Images page lists images with their tags, size, creation time and the containers using them. `area:images` access removes dangling images through `POST /api/prune`.
+The Images page lists images with their tags, size, creation time and the containers using them. `area:images` access removes every image no container uses, tagged or not, through `POST /api/prune`.
 
 Owners can create volumes, browse a volume's files and delete a volume.
 

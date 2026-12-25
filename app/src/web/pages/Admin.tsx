@@ -9,7 +9,7 @@ import { usePoll } from '../usePoll';
 
 const areas = [
   { scope: '*', label: 'Everything', detail: 'every project, the host shell and images; secrets still need their own grant' },
-  { scope: 'area:shell', label: 'Host shell', detail: 'a root shell on the VPS' },
+  { scope: 'area:shell', label: 'Host shell', detail: 'the operator shell on the VPS, with read-only docker' },
   { scope: 'area:images', label: 'Images', detail: 'remove unused images' },
 ];
 
@@ -90,7 +90,7 @@ function AccessDialog({ member, projects, onClose, onSaved }: { member: Member; 
           </Button>
           <ActionButton
             disabled={!changed}
-            labels={{ idle: 'Save', busy: 'SavingÃ¢â‚¬Â¦', done: 'Saved', failed: 'Retry' }}
+            labels={{ idle: 'Save', busy: 'Saving…', done: 'Saved', failed: 'Retry' }}
             run={() => post(`/api/admin/members/${member.login}`, { scopes }).then(onSaved)}
             variant="primary"
           />

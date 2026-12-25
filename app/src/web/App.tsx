@@ -72,7 +72,7 @@ export function App() {
 
   const pages: ShellTab[] = [
     { href: '#/', label: 'Overview', icon: 'home', active: !/^\/(images|volumes|alerts|logs|shell|admin|docs|secrets|backups)/.test(hash) },
-    { href: '#/alerts', label: alerts ? `Alerts Ãƒâ€šÃ‚Â· ${alerts}` : 'Alerts', icon: 'bell', active: hash === '/alerts' },
+    { href: '#/alerts', label: alerts ? `Alerts · ${alerts}` : 'Alerts', icon: 'bell', active: hash === '/alerts' },
     { href: '#/logs', label: 'Logs', icon: 'search', active: hash === '/logs' },
     { href: '#/images', label: 'Images', icon: 'library', active: hash === '/images' },
     { href: '#/volumes', label: 'Volumes', icon: 'folder', active: hash === '/volumes' },
@@ -94,7 +94,7 @@ export function App() {
         user && (
           <span className="flex items-center gap-3 whitespace-nowrap">
             <span className="mono-sm hidden text-muted sm:inline">
-              {user.login} Ãƒâ€šÃ‚Â· {user.owner ? 'owner' : 'member'}
+              {user.login} · {user.owner ? 'owner' : 'member'}
             </span>
             <MuiLink className="mono-sm" href="/auth/logout" underline="always">
               sign out

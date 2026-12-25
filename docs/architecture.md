@@ -23,7 +23,6 @@ Graphite Console is a single Node server that serves a React page, reads Docker 
 | `/proc` | Host CPU, memory, swap and disk. |
 | `HOST_ROOT` (`/proc/1/root`) | Each project's applied `compose.yaml` and values, volume contents and backup files. |
 | GitHub | Sign-in, organisation roles and members, the handbook, platform releases and alert issues. |
-| Sablier (`SABLIER_URL`) | Waking a sleeping project. |
 | The Hub | Readiness and request metrics for the Hub alert rules. |
 
 ## Storage

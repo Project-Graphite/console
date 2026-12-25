@@ -31,7 +31,7 @@ function RuleRow({ rule, owner, onSaved }: { rule: AlertRule; owner: boolean; on
             value={threshold}
           />
         ) : (
-          <span className="mono-sm text-faint">Ã¢â‚¬â€</span>
+          <span className="mono-sm text-faint">—</span>
         )}
       </td>
       <td>
@@ -50,7 +50,7 @@ function RuleRow({ rule, owner, onSaved }: { rule: AlertRule; owner: boolean; on
         {owner && (
           <ActionButton
             disabled={!changed}
-            labels={{ idle: 'Save', busy: 'SavingÃ¢â‚¬Â¦', done: 'Saved', failed: 'Retry' }}
+            labels={{ idle: 'Save', busy: 'Saving…', done: 'Saved', failed: 'Retry' }}
             run={() => post(`/api/alerts/rules/${rule.kind}`, { threshold: Number(threshold), minutes: Number(minutes), enabled }).then(onSaved)}
           />
         )}
@@ -67,7 +67,7 @@ function Rules({ data, owner, onSaved }: { data: AlertsData; owner: boolean; onS
         {owner && (
           <ActionButton
             disabled={!data.emailing}
-            labels={{ idle: 'Send a test email', busy: 'SendingÃ¢â‚¬Â¦', done: 'Sent', failed: 'Not sent' }}
+            labels={{ idle: 'Send a test email', busy: 'Sending…', done: 'Sent', failed: 'Not sent' }}
             run={() => post('/api/alerts/test')}
           />
         )}

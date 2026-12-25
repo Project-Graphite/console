@@ -28,7 +28,6 @@ Variables marked required stop the server with `<NAME> is required` when they ar
 | `DATA_DIR` | path | `/data` | The SQLite databases. |
 | `LOGS_DIR` | path | `/logs` | Stored container logs. |
 | `LOGS_KEEP_DAYS` | number | `7` | How long stored logs are kept. |
-| `SABLIER_URL` | URL | `http://sablier:10000` | The service that wakes sleeping projects. |
 | `SSH_TARGET` | string | `ubuntu@localhost` | The SSH target shown to owners. |
 | `SECRETS_KEY` | string | none | The key for the secret store. Without it the store answers 503. |
 | `DEPLOY_REPORT_SECRET` | string | none | Signs requests to the Hub. Without it the Hub alert rules do not run. |

@@ -5,7 +5,7 @@
 <p align="center">One page for the server that runs Project Graphite.<br>Only members can open it, but anyone can read the code.</p>
 
 <p align="center">
-  <img src=".images/overview.svg" width="900" alt="The Overview page, drawn with sample data: processor, memory, swap and disk, a chart of the last day and a list of projects">
+  <img src=".images/overview.svg" width="900" alt="A drawing of the Overview page with sample data: processor, memory, swap and disk, a chart of the last day and a list of projects">
 </p>
 
 Once I was running our server myself, every question about it meant another SSH session. What's using all the memory?
@@ -14,8 +14,8 @@ What did that container say before it stopped? Was last night's backup any good?
 So this is the page I wanted instead. It says how the server is doing, and the team can restart a container, redeploy a
 project or open a terminal from the same place.
 
-It runs at [console.project-graphite.com](https://console.project-graphite.com) behind Cloudflare Access, and the
-picture is drawn with sample data. The details are in [the docs](docs/README.md), and there's more about it on
+It runs at [console.project-graphite.com](https://console.project-graphite.com) behind Cloudflare Access. The picture
+above is a drawing with sample data, not the app. The details are in [the docs](docs/README.md), and there's more about it on
 [project-graphite.com/console](https://project-graphite.com/console).
 
 ## What it does
@@ -25,7 +25,8 @@ picture is drawn with sample data. The details are in [the docs](docs/README.md)
 - Starts, stops and restarts containers, redeploys a project, and opens terminals and a host shell.
 - Collects every container's logs and keeps them for 7 days, with search.
 - Raises alerts on host load, stopped or unhealthy containers, missing backups and the Hub's health.
-- Owners also manage secrets and backups, browse volume files, and set what each member may change.
+- Keeps secrets per project, for owners and the members given access to them.
+- Owners also manage backups, browse volume files, and set what each member may change.
 - Shows the handbook from the `docs` repository.
 
 ## How it works

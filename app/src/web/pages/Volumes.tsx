@@ -225,7 +225,7 @@ export function Volumes({ owner }: { owner: boolean }) {
           title={`Delete ${removing.name}?`}
           tone="danger"
         >
-          Its {bytes(Math.max(0, removing.size))} of data are gone for good. A nightly backup keeps it only if a container labelled it for backup.
+          Its {bytes(Math.max(0, removing.size))} of data are deleted from the server. It will not be in any new backup. An older archive on the Backups page may still hold a copy until it expires.
         </ConfirmDialog>
       )}
     </div>

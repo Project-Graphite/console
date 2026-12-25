@@ -63,7 +63,7 @@ export function Release({ slug, onChanged }: { slug: string; onChanged: () => vo
           title={`Disable ${slug}?`}
           tone="danger"
         >
-          Platform takes the project down on its next deploy, about a minute from now. Its volumes stay; enabling it deploys the current version again.
+          The project goes offline on the next deploy, about a minute from now. Its volumes stay; enabling it deploys the current version again.
         </ConfirmDialog>
       )}
     </section>

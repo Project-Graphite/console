@@ -52,7 +52,7 @@ function FilterMenu({ filters, sources, onChange }: { filters: Filters; sources:
       trigger={
         <span className="flex items-center gap-1">
           <Icon name="filter" size={14} />
-          {count ? `Filters Ã‚Â· ${count}` : 'Filters'}
+          {count ? `Filters · ${count}` : 'Filters'}
         </span>
       }
       triggerLabel="Filters"
@@ -78,7 +78,7 @@ function FilterMenu({ filters, sources, onChange }: { filters: Filters; sources:
                     </button>
                     <Checkbox
                       checked={chosen.length === containers.length}
-                      label={`${project}${chosen.length && chosen.length < containers.length ? ` Ã‚Â· ${chosen.length} of ${containers.length}` : ''}`}
+                      label={`${project}${chosen.length && chosen.length < containers.length ? ` · ${chosen.length} of ${containers.length}` : ''}`}
                       onChange={() =>
                         onChange({
                           ...filters,
@@ -201,11 +201,11 @@ export function LogBrowser() {
         rail={
           <Rail
             stats={[
-              { label: 'Stored lines', value: info ? info.lines.toLocaleString() : 'Ã¢â‚¬â€' },
-              { label: 'Errors', value: info ? info.errors.toLocaleString() : 'Ã¢â‚¬â€', pill: info?.errors ? 'red' : 'green' },
-              { label: 'Sources', value: info ? info.sources.length : 'Ã¢â‚¬â€' },
-              { label: 'Oldest line', value: info?.oldest ? timeAgo(new Date(info.oldest).toISOString()) : 'Ã¢â‚¬â€' },
-              { label: 'Stored', value: info ? bytes(info.bytes) : 'Ã¢â‚¬â€', detail: info && `kept ${info.keepDays} days` },
+              { label: 'Stored lines', value: info ? info.lines.toLocaleString() : '—' },
+              { label: 'Errors', value: info ? info.errors.toLocaleString() : '—', pill: info?.errors ? 'red' : 'green' },
+              { label: 'Sources', value: info ? info.sources.length : '—' },
+              { label: 'Oldest line', value: info?.oldest ? timeAgo(new Date(info.oldest).toISOString()) : '—' },
+              { label: 'Stored', value: info ? bytes(info.bytes) : '—', detail: info && `kept ${info.keepDays} day${info.keepDays === 1 ? '' : 's'}` },
               { label: 'Live tail', value: live ? 'on' : 'off', pill: live ? 'green' : 'gray' },
             ]}
             title="Store"
