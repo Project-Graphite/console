@@ -5,7 +5,7 @@ import { DatabaseSync } from 'node:sqlite';
 export const scopePattern = /^(\*|area:(images|shell)|(project|secrets):[a-z0-9-]+)$/;
 
 export function permits(scopes: string[], scope: string) {
-  return scopes.includes(scope) || (scopes.includes('*') && !scope.startsWith('secrets:'));
+  return scopes.includes(scope) || (scopes.includes('*') && /^(area|project):/.test(scope));
 }
 
 export class Access {
