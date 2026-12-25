@@ -80,7 +80,7 @@ export function usageConditions(frame: Pick<Frame, 'host' | 'containers'>, rules
     const memory = container.memoryLimit ? (100 * container.memory) / container.memoryLimit : 0;
     return [
       ...(rules['container-cpu'].enabled && cpu > rules['container-cpu'].threshold
-        ? [{ key: `cpu:${name}`, title: `${name} uses ${Math.round(cpu)}% of its CPU`, detail: `Over ${rules['container-cpu'].threshold}% of ${cores} cores.`, for: duration(rules['container-cpu']) }]
+        ? [{ key: `cpu:${name}`, title: `${name} uses ${Math.round(cpu)}% of its CPU`, detail: `Over ${rules['container-cpu'].threshold}% of ${cores} core${cores === 1 ? '' : 's'}.`, for: duration(rules['container-cpu']) }]
         : []),
       ...(rules['container-memory'].enabled && memory > rules['container-memory'].threshold
         ? [

@@ -21,7 +21,7 @@ There are twelve rules. Each has a threshold and a duration in minutes. Owners c
 | `hub-errors` | Hub requests failing over five minutes above | 1% |
 | `hub-ready` | Hub readiness failing, checks in a row | 2 checks |
 
-Finished one-off jobs and sleeping projects are not alerts. The two Hub rules run only when `DEPLOY_REPORT_SECRET` is set, because the console signs its requests to the Hub with it.
+Finished one-off jobs are not alerts. The two Hub rules run only when `DEPLOY_REPORT_SECRET` is set, because the console signs its requests to the Hub with it.
 
 Rule updates are validated: the threshold is 0 to 100000, the minutes are 0 to 1440, and `enabled` is a boolean.
 

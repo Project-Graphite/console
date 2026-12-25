@@ -9,7 +9,7 @@ Graphite Console is the web console for the Project Graphite VPS: one page that 
 - Start, stop and restart containers, redeploy a project, open container terminals and a host shell.
 - Stored container logs with search, kept for 7 days by default.
 - Twelve alert rules with GitHub issue and email delivery.
-- Owner-only secrets, backups, volume file browsing and per-member access.
+- Secrets per project, and owner-only backups, volume file browsing and member access.
 - A handbook reader that renders Markdown pages from a configured repository.
 
 ## At a glance

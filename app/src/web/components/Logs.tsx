@@ -327,7 +327,7 @@ export function Logs({ collapsible = false, container, name, open = true, runnin
           >
             <Glyph path="M12 5v14m4-4l-4 4m-4-4l4 4" stroke />
           </ToolButton>
-          <ToolButton label={fullscreen ? 'Minimize' : 'Fullscreen'} onClick={() => setFullscreen(!fullscreen)}>
+          <ToolButton label={fullscreen ? 'Exit fullscreen' : 'Fullscreen'} onClick={() => setFullscreen(!fullscreen)}>
             <Glyph path={fullscreen ? 'M6 14h4m0 0v4m0-4l-6 6m14-10h-4m0 0V6m0 4l6-6' : 'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'} stroke />
           </ToolButton>
           <span className="ml-1">

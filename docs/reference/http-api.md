@@ -16,7 +16,7 @@ Every route except `/healthz` and `/auth/*` requires a signed-in user. Unauthent
 | Shell | The `area:shell` scope (root mode needs an owner). |
 | Owner | An organisation owner. |
 
-Project, Secrets, Images and Shell routes also accept `*` and owners. See [Access](../access.md).
+Project, Images and Shell routes also accept `*`. Owners can use all of them. See [Access](../access.md).
 
 ## Routes
 
@@ -37,13 +37,12 @@ Project, Secrets, Images and Shell routes also accept `*` and owners. See [Acces
 | `GET` | `/api/docs` | Member | The handbook pages. |
 | `GET` | `/api/live` | Member | Server-sent events with live state. |
 | `POST` | `/api/containers/<id>/start`, `stop`, `restart` | Project | Calls the Docker action. |
-| `POST` | `/api/projects/<slug>/wake` | Project | Wakes the project through Sablier. |
 | `GET` | `/api/projects/<slug>/redeploy` | Member | Redeploy status. |
 | `POST` | `/api/projects/<slug>/redeploy` | Project | Starts a redeploy. |
 | `GET`, `POST` | `/api/projects/<slug>/release` | Owner | Reads releases, or sets the image tag (`tag`). |
 | `POST` | `/api/projects/<slug>/enabled` | Owner | Enables or disables the project (`enabled`). |
 | `ANY` | `/open/<container>/<port>/` | Project | Proxies to a container port. |
-| `POST` | `/api/prune` | Images | Removes dangling images. |
+| `POST` | `/api/prune` | Images | Removes every image no container uses. |
 | `POST` | `/api/volumes` | Owner | Creates a volume (`name`). |
 | `GET` | `/api/volumes/<name>/files` | Owner | Lists files (`path`). |
 | `GET` | `/api/volumes/<name>/file` | Owner | Downloads a file (`path`). |

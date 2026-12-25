@@ -27,7 +27,7 @@ export function Images({ user }: { user: User }) {
         {disk.data && (
           <span className="mono-sm text-muted">
             images {bytes(disk.data.images)} · containers {bytes(disk.data.containers)} · build cache {bytes(disk.data.buildCache)}
-            {result && ` · removed ${result.removed} images, reclaimed ${bytes(result.reclaimed)}`}
+            {result && ` · removed ${result.removed} image${result.removed === 1 ? '' : 's'}, reclaimed ${bytes(result.reclaimed)}`}
           </span>
         )}
       </PageHeader>
@@ -53,7 +53,7 @@ export function Images({ user }: { user: User }) {
           </tbody>
         </table>
       </div>
-      <p className="mono-sm text-faint">{unused.length} images are not used by any container.</p>
+      <p className="mono-sm text-faint">{unused.length} {unused.length === 1 ? 'image is' : 'images are'} not used by any container.</p>
       {pruning && (
         <ConfirmDialog
           confirmLabel="Remove"
@@ -62,7 +62,7 @@ export function Images({ user }: { user: User }) {
             setResult(await post<{ reclaimed: number; removed: number }>('/api/prune'));
             await Promise.all([images.reload(), disk.reload()]);
           }}
-          title={`Remove ${unused.length} unused images?`}
+          title={`Remove ${unused.length} unused image${unused.length === 1 ? '' : 's'}?`}
         >
           Removes every image no container uses, running or stopped, older builds included. A project pulls its image again when it next deploys.
         </ConfirmDialog>
