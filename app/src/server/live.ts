@@ -1,7 +1,8 @@
 import type http from 'node:http';
-import { cpuPercent, docker, ioTotals, memoryUsed, networkTotals, stream, type DockerStats } from './docker.ts';
+import { docker } from './docker.ts';
 import type { History } from './history.ts';
 import { diskSpace, readHost } from './host.ts';
+import { readUsage } from './usage.ts';
 
 interface Traffic {
   rx: number;
@@ -37,9 +38,8 @@ export interface Frame {
 interface Tracked {
   name: string;
   project: string;
-  cpuLimit: number | null;
-  response?: http.IncomingMessage;
-  last?: Traffic & { at: number };
+  pid?: number;
+  last?: Traffic & { at: number; cpu: number };
   value?: ContainerLive;
 }
 
@@ -68,64 +68,56 @@ export function rate(now: number, before: number | undefined, seconds: number) {
   return before === undefined || seconds <= 0 ? 0 : Math.max(0, (now - before) / seconds);
 }
 
-function read(entry: Tracked, stats: DockerStats) {
-  const at = Date.parse(stats.read ?? '') || Date.now();
-  const traffic = { ...networkTotals(stats), ...ioTotals(stats) };
-  const seconds = entry.last ? (at - entry.last.at) / 1000 : 0;
+export function measure(entry: Tracked, usage: ReturnType<typeof readUsage>, at: number) {
+  const { last } = entry;
+  const seconds = last ? (at - last.at) / 1000 : 0;
   entry.value = {
     project: entry.project,
-    cpu: cpuPercent(stats),
-    cpuLimit: entry.cpuLimit,
-    memory: memoryUsed(stats),
-    memoryLimit: stats.memory_stats.limit ?? null,
-    rx: rate(traffic.rx, entry.last?.rx, seconds),
-    tx: rate(traffic.tx, entry.last?.tx, seconds),
-    read: rate(traffic.read, entry.last?.read, seconds),
-    write: rate(traffic.write, entry.last?.write, seconds),
+    cpu: rate(usage.cpu, last?.cpu, seconds) / 10_000,
+    cpuLimit: usage.cpuLimit,
+    memory: usage.memory,
+    memoryLimit: usage.memoryLimit,
+    rx: rate(usage.rx, last?.rx, seconds),
+    tx: rate(usage.tx, last?.tx, seconds),
+    read: rate(usage.read, last?.read, seconds),
+    write: rate(usage.write, last?.write, seconds),
   };
-  entry.last = { at, ...traffic };
+  entry.last = { at, ...usage };
 }
 
 async function follow(id: string, name: string, project: string) {
-  const entry: Tracked = { name, project, cpuLimit: null };
+  const entry: Tracked = { name, project };
   tracked.set(id, entry);
   try {
-    const { HostConfig } = await docker<{ HostConfig: { NanoCpus: number } }>('GET', `/containers/${id}/json`);
-    entry.cpuLimit = HostConfig.NanoCpus ? HostConfig.NanoCpus / 1e9 : null;
-    const response = await stream('GET', `/containers/${id}/stats?stream=1`);
-    if (tracked.get(id) !== entry) {
-      response.destroy();
-      return;
+    const { State } = await docker<{ State: { Pid: number } }>('GET', `/containers/${id}/json`);
+    if (State.Pid) {
+      entry.pid = State.Pid;
+    } else {
+      tracked.delete(id);
     }
-    entry.response = response;
-    let buffer = '';
-    response.setEncoding('utf8');
-    response.on('data', (chunk: string) => {
-      buffer += chunk;
-      for (let end = buffer.indexOf('\n'); end >= 0; end = buffer.indexOf('\n')) {
-        const line = buffer.slice(0, end).trim();
-        buffer = buffer.slice(end + 1);
-        if (line) {
-          read(entry, JSON.parse(line) as DockerStats);
-        }
-      }
-    });
-    response.on('close', () => {
-      if (tracked.get(id) === entry) {
-        tracked.delete(id);
-      }
-    });
   } catch (error) {
     tracked.delete(id);
     console.error(`following ${name} failed:`, error);
   }
 }
 
+function sampleContainers(at: number) {
+  for (const [id, entry] of tracked) {
+    if (entry.pid) {
+      try {
+        measure(entry, readUsage(entry.pid), at);
+      } catch {
+        void follow(id, entry.name, entry.project);
+      }
+    }
+  }
+  return Object.fromEntries([...tracked.values()].flatMap((entry) => (entry.value ? [[entry.name, entry.value]] : [])));
+}
+
 export function track(views: { id: string; name: string; project: string; state: string }[]) {
   const running = new Map(views.filter((view) => view.state === 'running').map((view) => [view.id, view]));
-  for (const [id, entry] of tracked) {
+  for (const id of tracked.keys()) {
     if (!running.has(id)) {
-      entry.response?.destroy();
       tracked.delete(id);
     }
   }
@@ -209,7 +201,7 @@ export function start(history: History) {
       const frame: Frame = {
         at,
         host: await sampleHost(at),
-        containers: Object.fromEntries([...tracked.values()].flatMap((entry) => (entry.value ? [[entry.name, entry.value]] : []))),
+        containers: sampleContainers(at),
       };
       frames.push(frame);
       if (frames.length > windowSeconds) {

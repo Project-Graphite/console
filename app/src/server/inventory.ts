@@ -1,4 +1,4 @@
-import { docker, type DockerContainer } from './docker.ts';
+import { docker, stream, type DockerContainer } from './docker.ts';
 import type { History } from './history.ts';
 import { latest, start, track, type ContainerLive, type HostLive } from './live.ts';
 
@@ -74,6 +74,16 @@ export function refresh() {
   return measuring;
 }
 
+async function watch() {
+  const filters = { type: ['container'], event: ['create', 'start', 'die', 'destroy', 'rename', 'pause', 'unpause', 'health_status'] };
+  const events = await stream('GET', `/events?filters=${encodeURIComponent(JSON.stringify(filters))}`);
+  await refresh();
+  for await (const _ of events) {
+    await measuring;
+    await refresh();
+  }
+}
+
 export async function snapshot(): Promise<{ host: HostLive; views: ContainerView[] }> {
   const [views, frame] = await Promise.all([listed ?? refresh(), latest()]);
   return { host: frame.host, views: views.map((entry) => withLive(entry, frame.containers[entry.name])) };
@@ -146,14 +156,15 @@ export function projects(views: ContainerView[], usage?: Disk) {
     });
 }
 
-export function collect(history: History, { listEvery = 5000, diskEvery = 300_000 } = {}) {
+export function collect(history: History, { listEvery = 60_000, diskEvery = 900_000 } = {}) {
   const report = (task: string) => (error: unknown) => console.error(`${task} failed:`, error);
   const stop = start(history);
   const timers = [
     setInterval(() => void refresh().catch(report('container list')), listEvery),
     setInterval(() => void refreshDisk().catch(report('disk usage')), diskEvery),
   ];
-  void refresh().catch(report('container list'));
+  const listen = () => void watch().catch(report('container events')).finally(() => timers.push(setTimeout(listen, 5000)));
+  listen();
   void refreshDisk().catch(report('disk usage'));
   return () => {
     stop();
