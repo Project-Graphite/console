@@ -55,6 +55,7 @@ export interface Volume {
 export interface ProjectDetail extends Project {
   images: { id: string; name: string; size: number | null; usedBy: string[] }[];
   volumes: Volume[];
+  redeploy: RedeployReason[];
 }
 
 export interface Usage {
@@ -72,10 +73,31 @@ export interface Host {
   swap: Usage;
 }
 
+interface RedeployReason {
+  name: string;
+  action: string;
+  login: string;
+  at: number;
+}
+
+const changeWords: Record<string, string> = { create: 'added', update: 'changed', restore: 'restored', delete: 'removed', reconcile: 'edited on the host' };
+
+export function describeChange(reason: RedeployReason) {
+  const minutes = Math.max(1, Math.round((Date.now() - reason.at) / 60_000));
+  const ago = minutes < 60 ? `${minutes} min ago` : minutes < 2880 ? `${Math.round(minutes / 60)} h ago` : `${Math.round(minutes / 1440)} days ago`;
+  return `${reason.name} ${changeWords[reason.action] ?? reason.action}${reason.login === 'host' ? '' : ` by ${reason.login}`}, ${ago}`;
+}
+
+export interface Release {
+  current: string | null;
+  enabled: boolean;
+  history: { tag: string; at: string; by: string }[];
+}
+
 export interface Overview {
   host: Host | null;
   docker: { images: number; containers: number; buildCache: number; volumes: number } | null;
-  projects: (Project & { needsRedeploy: boolean })[];
+  projects: (Project & { redeploy: RedeployReason[] })[];
   backups: { projects: number; verified: number; latest: string | null };
 }
 
@@ -89,7 +111,7 @@ export interface BackupSummary {
   items: { path: string; kind: 'postgres' | 'volume'; bytes: number; sqlite?: string[] }[];
 }
 
-export interface BackupRequest {
+interface BackupRequest {
   id: string;
   action: 'run' | 'verify' | 'restore';
   project: string;
@@ -100,8 +122,17 @@ export interface BackupRequest {
   at?: string;
 }
 
+export interface BackupSchedule {
+  enabled: boolean;
+  everyHours: number;
+  hour: number;
+  keepDays: number;
+}
+
 export interface BackupsData {
   projects: { project: string; archives: BackupSummary[] }[];
+  schedule: BackupSchedule;
+  next: number | null;
   requests: BackupRequest[];
 }
 
@@ -124,7 +155,6 @@ export interface Secret {
 
 export interface SecretProject {
   project: string;
-  needsRedeploy: boolean;
   missing: string[];
 }
 
@@ -153,7 +183,7 @@ export interface Traffic {
   write: number;
 }
 
-export interface ContainerLive extends Traffic {
+interface ContainerLive extends Traffic {
   project: string;
   cpu: number;
   cpuLimit: number | null;
@@ -177,7 +207,6 @@ export interface Series {
 }
 
 export const ranges = ['1h', '5h', '1d', '7d', '30d'] as const;
-export type Range = (typeof ranges)[number];
 
 export interface HistoryData {
   span: number;
@@ -227,13 +256,6 @@ export interface AlertsData {
   emailing: boolean;
   repo: string;
   rules: AlertRule[];
-}
-
-export interface LogMatch {
-  container: string;
-  stream: 'stdout' | 'stderr';
-  time: string;
-  text: string;
 }
 
 export interface DocPage {

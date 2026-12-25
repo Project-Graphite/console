@@ -3,6 +3,20 @@
 @import '@xterm/xterm/css/xterm.css';
 @source '../../node_modules/@project-graphite/ui/dist';
 
+.shell {
+  width: min(100% - 3rem, 120rem);
+}
+
+@layer base {
+  html,
+  .overflow-auto,
+  .overflow-y-auto,
+  .overflow-scroll,
+  .overflow-y-scroll {
+    scrollbar-gutter: stable;
+  }
+}
+
 @layer components {
   .stat-card {
     @apply rounded-xl border border-line bg-surface p-4;
@@ -95,9 +109,5 @@
 
   .doc-body hr {
     @apply my-6 border-line;
-  }
-
-  .log-frame {
-    @apply max-h-[28rem] overflow-auto rounded-xl border border-line bg-black p-3 font-mono text-xs leading-relaxed text-ink;
   }
 }

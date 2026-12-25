@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="960" height="560" rx="12" fill="#0f1317"/>
+<rect x="0" y="0" width="190" height="560" rx="12" fill="#161b21"/>
+<text x="24" y="42" fill="#e6edf3" font-size="16" font-weight="600">Graphite Console</text>
+<g fill="#9aa7b4" font-size="13">
+<rect x="12" y="68" width="166" height="30" rx="6" fill="#1f2730"/><text x="28" y="88" fill="#e6edf3">Overview</text>
+<text x="28" y="124">Logs</text><text x="28" y="156">Images</text><text x="28" y="188">Volumes</text><text x="28" y="220">Shell</text>
+<text x="28" y="252">Alerts</text><text x="28" y="284">Secrets</text><text x="28" y="316">Backups</text><text x="28" y="348">Admin</text><text x="28" y="380">Docs</text>
+</g>
+<text x="222" y="42" fill="#e6edf3" font-size="20" font-weight="600">Overview</text>
+<g font-size="12" fill="#9aa7b4">
+<rect x="222" y="62" width="160" height="70" rx="8" fill="#161b21"/><text x="238" y="86">CPU</text><text x="238" y="116" fill="#e6edf3" font-size="22">27%</text>
+<rect x="394" y="62" width="160" height="70" rx="8" fill="#161b21"/><text x="410" y="86">Memory</text><text x="410" y="116" fill="#e6edf3" font-size="22">58%</text>
+<rect x="566" y="62" width="160" height="70" rx="8" fill="#161b21"/><text x="582" y="86">Swap</text><text x="582" y="116" fill="#e6edf3" font-size="22">4%</text>
+<rect x="738" y="62" width="196" height="70" rx="8" fill="#161b21"/><text x="754" y="86">Disk</text><text x="754" y="116" fill="#e6edf3" font-size="22">41%</text>
+</g>
+<rect x="222" y="148" width="712" height="150" rx="8" fill="#161b21"/>
+<text x="238" y="172" fill="#9aa7b4" font-size="12">Host usage, last 1 day</text>
+<polyline fill="none" stroke="#22d3ee" stroke-width="2.5" points="238,270 300,255 360,262 420,230 480,240 540,215 600,236 660,222 720,250 780,228 840,238 918,220"/>
+<polyline fill="none" stroke="#a78bfa" stroke-width="2.5" points="238,255 300,250 360,246 420,244 480,240 540,238 600,236 660,238 720,232 780,234 840,230 918,232"/>
+<rect x="222" y="314" width="712" height="224" rx="8" fill="#161b21"/>
+<g font-size="12" fill="#9aa7b4"><text x="238" y="340">Project</text><text x="470" y="340">Status</text><text x="580" y="340">CPU</text><text x="660" y="340">Memory</text><text x="760" y="340">Storage</text></g>
+<g font-size="13" fill="#e6edf3">
+<text x="238" y="376">project-a</text><text x="238" y="414">project-b</text><text x="238" y="452">project-c</text><text x="238" y="490">project-d</text>
+<g fill="#34d399"><circle cx="478" cy="371" r="5"/><circle cx="478" cy="409" r="5"/><circle cx="478" cy="485" r="5"/></g><circle cx="478" cy="447" r="5" fill="#fbbf24"/>
+<text x="580" y="376">3%</text><text x="580" y="414">11%</text><text x="580" y="452">1%</text><text x="580" y="490">0%</text>
+<text x="660" y="376">210 MB</text><text x="660" y="414">1.4 GB</text><text x="660" y="452">96 MB</text><text x="660" y="490">40 MB</text>
+<text x="760" y="376">1.2 GB</text><text x="760" y="414">3.8 GB</text><text x="760" y="452">640 MB</text><text x="760" y="490">310 MB</text>
+</g>
+<rect x="500" y="436" width="0" height="0"/><rect x="830" y="436" width="92" height="22" rx="11" fill="#3b2f0b"/><text x="845" y="452" font-size="11" fill="#fbbf24">needs redeploy</text>
+<line x1="238" y1="388" x2="918" y2="388" stroke="#222b35"/><line x1="238" y1="426" x2="918" y2="426" stroke="#222b35"/><line x1="238" y1="464" x2="918" y2="464" stroke="#222b35"/>
+</svg>

@@ -27,10 +27,18 @@ export const config = {
   dockerSocket: process.env.DOCKER_SOCKET ?? '/var/run/docker.sock',
   hostRoot: process.env.HOST_ROOT ?? '/proc/1/root',
   dataDir: process.env.DATA_DIR ?? '/data',
+  logsDir: process.env.LOGS_DIR ?? '/logs',
+  logsKeepDays: Number(process.env.LOGS_KEEP_DAYS ?? 7),
   sablierUrl: process.env.SABLIER_URL ?? 'http://sablier:10000',
   self: process.env.HOSTNAME ?? '',
   sshTarget: process.env.SSH_TARGET ?? 'ubuntu@localhost',
   secretsKey: process.env.SECRETS_KEY || undefined,
+  deployReportSecret: process.env.DEPLOY_REPORT_SECRET || undefined,
   graphiteHome: process.env.GRAPHITE_HOME ?? '/srv/graphite',
+  platformRepo: process.env.PLATFORM_REPO ?? 'project-graphite/platform',
+  platformApp:
+    process.env.PLATFORM_APP_CLIENT_ID && process.env.PLATFORM_APP_PRIVATE_KEY
+      ? { clientId: process.env.PLATFORM_APP_CLIENT_ID, privateKey: process.env.PLATFORM_APP_PRIVATE_KEY.replaceAll('\\n', '\n') }
+      : undefined,
   webRoot: new URL('../web/', import.meta.url),
 };

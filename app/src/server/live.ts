@@ -3,7 +3,7 @@ import { cpuPercent, docker, ioTotals, memoryUsed, networkTotals, stream, type D
 import type { History } from './history.ts';
 import { diskSpace, readHost } from './host.ts';
 
-export interface Traffic {
+interface Traffic {
   rx: number;
   tx: number;
   read: number;
@@ -53,7 +53,7 @@ interface Sums {
   io: number;
 }
 
-export const windowSeconds = 180;
+const windowSeconds = 180;
 const tracked = new Map<string, Tracked>();
 const frames: Frame[] = [];
 const listeners = new Set<(frame: Frame) => void>();

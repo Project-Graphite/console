@@ -3,6 +3,7 @@ import { defaultRules, type Alert, type Alerts, type Condition, type Rule, type 
 import { backupConditions } from './backups.ts';
 import { config } from './config.ts';
 import { docker } from './docker.ts';
+import { checkHub, hubRunning } from './hub.ts';
 import { snapshot, type ContainerView } from './inventory.ts';
 import { latest, type Frame, type HostLive } from './live.ts';
 import { Refusal } from './refusal.ts';
@@ -21,7 +22,7 @@ const duration = (rule: Rule) => rule.minutes * 60_000;
 const ratio = (usage: { used: number; total: number }) => (usage.total > 0 ? (100 * usage.used) / usage.total : 0);
 const megabytes = (value: number) => `${Math.round(value / 1048576)} MB`;
 
-export function completed(container: ContainerView) {
+function completed(container: ContainerView) {
   return container.state === 'exited' && container.status.startsWith('Exited (0)') && !container.sleeps;
 }
 
@@ -109,6 +110,7 @@ async function conditions(rules: Rules, now: number) {
     ...containerConditions(views, inspects, now, rules),
     ...usageConditions(frame, rules),
     ...(rules['backup-late'].enabled ? await backupConditions(now, undefined, rules['backup-late'].threshold) : []),
+    ...(hubRunning(views) ? await checkHub(rules) : []),
   ];
 }
 
