@@ -39,7 +39,7 @@ Graphite Console is a single Node server that serves a React page, reads Docker 
 
 1. The browser reaches the server through Cloudflare Access.
 2. The server verifies the Access token, then the GitHub session.
-3. The server samples the host and every container every second and refreshes the container list every 5 seconds.
+3. The server samples the host and every container every second and refreshes the container list whenever Docker reports a change.
 4. Per-minute samples go to `metrics.db`. Container logs go to `LOGS_DIR`.
 5. The alert engine evaluates the rules against the samples and delivers alerts to GitHub and email.
 6. The page reads state from `/api/` and live updates from `/api/live`.

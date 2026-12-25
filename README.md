@@ -40,7 +40,7 @@ flowchart LR
     Server --> GitHub[GitHub: docs, releases, alert issues]
 ```
 
-The server reads Docker and the host, samples host and containers every second, refreshes the container list every 5 seconds, and keeps 30 days of per-minute history in SQLite under `/data`. The React page is built with `@project-graphite/ui`. Cloudflare Access admits only organisation members, and GitHub sign-in names the user. Organisation admins are owners, and every other member can only change what an owner granted them on the Admin page.
+The server reads Docker and the host, samples host and containers every second, refreshes the container list whenever Docker reports a change, and keeps 30 days of per-minute history in SQLite under `/data`. The React page is built with `@project-graphite/ui`. Cloudflare Access admits only organisation members, and GitHub sign-in names the user. Organisation admins are owners, and every other member can only change what an owner granted them on the Admin page.
 
 ## Run it
 

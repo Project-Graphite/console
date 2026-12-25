@@ -8,7 +8,7 @@ The Overview page shows host CPU, memory, swap and disk, Docker usage (images, c
 
 ## Usage history
 
-The server samples the host and every container every second and refreshes the container list every 5 seconds. It keeps 30 days of per-minute history in `metrics.db`.
+The server samples the host and every container every second and refreshes the container list whenever Docker reports a change. It keeps 30 days of per-minute history in `metrics.db`.
 
 | Range | Step |
 | :--- | :--- |
