@@ -52,6 +52,11 @@ describe('permits', () => {
     expect(permits(['secrets:strata'], 'project:strata')).toBe(false);
   });
 
+  it('keeps the root shell for owners, never through *', () => {
+    expect(permits(['*'], 'owner:shell')).toBe(false);
+    expect(permits(['area:shell'], 'owner:shell')).toBe(false);
+  });
+
   it('accepts only known scopes', () => {
     expect(['*', 'area:shell', 'area:images', 'project:graphite-tracker', 'secrets:agent'].every((scope) => scopePattern.test(scope))).toBe(true);
     expect(['owner', 'area:admin', 'project:', 'project:../x', 'secrets:', 'secrets:*'].some((scope) => scopePattern.test(scope))).toBe(false);
