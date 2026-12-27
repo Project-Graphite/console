@@ -100,7 +100,7 @@ function same(a: Map<string, string>, b: Map<string, string>) {
 function secretFields(input: unknown) {
   const { name, description = '', type = 'secure', value } = (input ?? {}) as Record<string, unknown>;
   if (typeof description !== 'string' || description.length > 500) {
-    throw new Refusal(400, 'The description is text of at most 500 characters.');
+    throw new Refusal(400, 'Enter a description of up to 500 characters.');
   }
   if (!types.includes(type as SecretType)) {
     throw new Refusal(400, 'The type is secure or plain.');
@@ -380,7 +380,7 @@ export class SecretStore {
     this.checkProject(project);
     const entries = parseEnv(text);
     if (!entries.size) {
-      throw new Refusal(400, 'There is no NAME=value line to import.');
+      throw new Refusal(400, 'Paste at least one NAME=value line.');
     }
     const taken = [...entries.keys()].filter((name) => this.exists(project, name));
     if (taken.length) {

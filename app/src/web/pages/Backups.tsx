@@ -73,14 +73,14 @@ function ScheduleEditor({ schedule, onSaved }: { schedule: BackupSchedule; onSav
       />
       <Select
         disabled={!enabled}
-        label="Starting at, UTC"
+        label="Start hour (UTC)"
         onChange={(value) => setHour(Number(value))}
         options={Array.from({ length: 24 }, (_, value) => ({ value: String(value), label: `${String(value).padStart(2, '0')}:00` }))}
         value={String(hour)}
       />
       <MuiTextField
         fullWidth
-        label="Keep, days"
+        label="Keep (days)"
         onChange={(event) => setKeepDays(event.target.value)}
         size="small"
         slotProps={{ htmlInput: { min: 1, max: 90, step: 1 } }}
@@ -109,7 +109,7 @@ function Import({ projects, onDone }: { projects: string[]; onDone: () => void }
     }
     const response = await fetch(`/api/backups/${project}/import`, { method: 'POST', headers: { 'Content-Type': 'application/x-tar' }, body: chosen });
     if (!response.ok) {
-      throw new Error((await response.text()) || `The console answered ${response.status}.`);
+      throw new Error((await response.text()) || `Upload failed (HTTP ${response.status}).`);
     }
     onDone();
   };
@@ -137,7 +137,7 @@ export function Backups() {
   const overview = usePoll<Overview>('/api/overview', 60_000);
   const [restoring, setRestoring] = useState<BackupSummary>();
   if (error && !data) {
-    return <ErrorState onRetry={() => void reload()} title="The console could not list the backups">{error.message}</ErrorState>;
+    return <ErrorState onRetry={() => void reload()} title="Could not load backups">{error.message}</ErrorState>;
   }
   if (!data) {
     return null;
@@ -239,7 +239,7 @@ export function Backups() {
             </div>
           </section>
         ))}
-        {data.projects.length === 0 && <p className="mono-sm text-faint">No backup has run yet.</p>}
+        {data.projects.length === 0 && <p className="mono-sm text-faint">No backups yet.</p>}
         <Import onDone={() => void reload()} projects={projects} />
       </WithRail>
       {restoring && (
@@ -250,7 +250,7 @@ export function Backups() {
           title={`Restore ${restoring.project} from ${clock(stampDate(restoring.stamp).getTime())}?`}
           tone="danger"
         >
-          The project stops, its databases and volumes are replaced by this archive, and it starts again. Everything written since the archive was taken is lost.
+          Restoring this archive stops the project, replaces its databases and volumes, then restarts it. All changes since the backup will be lost.
         </ConfirmDialog>
       )}
     </div>

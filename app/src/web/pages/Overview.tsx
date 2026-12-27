@@ -155,7 +155,7 @@ export function Overview() {
   const frame = useLive().at(-1);
   const host = frame?.host ?? data?.host;
   if (error && !data) {
-    return <ErrorState onRetry={() => void reload()} title="The console could not read the VPS">{error.message}</ErrorState>;
+    return <ErrorState onRetry={() => void reload()} title="Could not load VPS status">{error.message}</ErrorState>;
   }
   return (
     <div className="space-y-6">
@@ -172,12 +172,12 @@ export function Overview() {
           Backups:{' '}
           {data.backups.latest
             ? `last run ${timeAgo(stampDate(data.backups.latest).toISOString())}, ${data.backups.verified} of ${data.backups.projects} projects verified`
-            : 'none has run yet'}
+            : 'no backups yet'}
         </p>
       )}
       {data?.host && <Metrics cpuMax={100} live="host" memoryMax={data.host.memory.total} query="target=host&breakdown=projects" />}
       {data?.host && data.docker && <Storage docker={data.docker} host={data.host} />}
-      {data && data.projects.length === 0 && <EmptyState title="No projects to show">Nothing runs on the VPS yet.</EmptyState>}
+      {data && data.projects.length === 0 && <EmptyState title="No projects yet">No projects are running on the VPS.</EmptyState>}
       {data && data.projects.length > 0 && <ProjectList live={projectTotals(frame)} projects={data.projects} />}
     </div>
   );

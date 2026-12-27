@@ -211,7 +211,7 @@ async function secretsApi(user: User, request: http.IncomingMessage, route: stri
   if (target === 'delete' && !action) {
     const { names } = (await body(request)) as { names?: unknown };
     if (!Array.isArray(names) || !names.every((name) => typeof name === 'string')) {
-      throw new Refusal(400, 'Name the secrets to delete.');
+      throw new Refusal(400, 'Select the secrets to delete.');
     }
     const references = composeReferences(await appliedCompose(project));
     const required = names.filter((name: string) => references.get(name)?.required);
@@ -230,7 +230,7 @@ async function secretsApi(user: User, request: http.IncomingMessage, route: stri
   }
   const { version } = (await body(request)) as { version?: unknown };
   if (!Number.isInteger(version)) {
-    throw new Refusal(400, 'Name the version to restore.');
+    throw new Refusal(400, 'Choose a version to restore.');
   }
   secrets.restore(project, target, version as number, user.login);
   return { ok: true };
@@ -281,14 +281,14 @@ async function api(user: User, request: http.IncomingMessage, url: URL) {
     const { threshold, minutes, enabled } = (await body(request)) as { threshold?: unknown; minutes?: unknown; enabled?: unknown };
     const number = (value: unknown, most: number) => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= most;
     if (!number(threshold, 100_000) || !number(minutes, 1440) || typeof enabled !== 'boolean') {
-      throw new Refusal(400, 'A rule needs a threshold, minutes between 0 and 1440, and enabled.');
+      throw new Refusal(400, 'Set a threshold from 0 to 100000 and a duration from 0 to 1440 minutes. Set enabled to true or false.');
     }
     alerts.setRule({ kind: rule[1] as RuleKind, threshold: threshold as number, minutes: minutes as number, enabled });
     return { ok: true };
   }
   if (route === 'POST /api/alerts/test') {
     await requireOwnerNow(request);
-    await email('Test alert from the Graphite console', `${user.login} sent this test from ${config.appUrl}/#/alerts.`);
+    await email('Test alert from Graphite Console', `${user.login} sent this test from ${config.appUrl}/#/alerts.`);
     return { ok: true };
   }
   if (route === 'GET /api/logs') {
@@ -460,7 +460,7 @@ async function api(user: User, request: http.IncomingMessage, url: URL) {
       signal: AbortSignal.timeout(130_000),
     });
     if (!response.ok) {
-      throw new Refusal(502, `Sablier answered ${response.status}.`);
+      throw new Refusal(502, `Sablier returned ${response.status}.`);
     }
     await refresh();
     return { ok: true };

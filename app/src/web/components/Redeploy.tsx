@@ -17,10 +17,10 @@ async function redeploy(project: string) {
       return;
     }
     if (status?.state === 'failed') {
-      throw new Error(status.log.split('\n').slice(-8).join('\n') || 'The redeploy failed.');
+      throw new Error(status.log.split('\n').slice(-8).join('\n') || 'Redeployment failed.');
     }
   }
-  throw new Error('The redeploy did not finish within 16 minutes.');
+  throw new Error('Redeployment did not finish within 16 minutes.');
 }
 
 export function Redeploy({ project, onDone }: { project: string; onDone: () => void }) {

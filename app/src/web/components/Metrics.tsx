@@ -52,8 +52,8 @@ export function Metrics({ query, live, cpuMax, memoryMax }: { query: string; liv
           <>
             <Chart {...chart} format={percent} label={peaks && range !== 'live' ? 'CPU, peak per minute' : 'CPU'} max={cpuMax} metric={peak('cpu')} />
             <Chart {...chart} format={bytes} label={peaks && range !== 'live' ? 'Memory, peak per minute' : 'Memory'} max={memoryMax} metric={peak('memory')} />
-            <Chart {...chart} breakdown={undefined} format={rate} label="Network, in and out" metric="net" />
-            <Chart {...chart} breakdown={undefined} format={rate} label="Disk, read and written" metric="io" />
+            <Chart {...chart} breakdown={undefined} format={rate} label="Network in and out" metric="net" />
+            <Chart {...chart} breakdown={undefined} format={rate} label="Disk reads and writes" metric="io" />
           </>
         ) : (
           <p className="mono-sm h-[200px] text-faint">loading…</p>

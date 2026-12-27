@@ -10,7 +10,7 @@ export function Images({ user }: { user: User }) {
   const [result, setResult] = useState<{ reclaimed: number; removed: number }>();
 
   if (images.error && !images.data) {
-    return <ErrorState title="The console could not list images">{images.error.message}</ErrorState>;
+    return <ErrorState title="Could not load images">{images.error.message}</ErrorState>;
   }
 
   const unused = (images.data ?? []).filter((image) => image.usedBy.length === 0);
@@ -64,7 +64,7 @@ export function Images({ user }: { user: User }) {
           }}
           title={`Remove ${unused.length} unused image${unused.length === 1 ? '' : 's'}?`}
         >
-          Removes every image no container uses, running or stopped, older builds included. A project pulls its image again when it next deploys.
+          Deletes all images unused by running or stopped containers, including older builds. Projects download their images again on the next deployment.
         </ConfirmDialog>
       )}
     </div>

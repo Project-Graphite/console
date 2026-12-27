@@ -57,7 +57,7 @@ export function containerConditions(views: ContainerView[], inspects: Map<string
       found.push({
         key: `unhealthy:${container.name}`,
         title: `${container.name} is unhealthy`,
-        detail: `Its health check fails: ${container.status}.`,
+        detail: `Health check failed. ${container.status}.`,
         for: duration(rules['container-unhealthy']),
       });
     }

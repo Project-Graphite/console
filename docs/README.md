@@ -27,7 +27,7 @@ Graphite Console is the web console for the Project Graphite VPS: one page that 
 
 - [Installation](installation.md): run the console locally against your own Docker.
 - [Configuration](configuration.md): every environment variable the server reads.
-- [Features](features.md): what each part of the console does and where it stops.
+- [Features](features.md) explains how to use the console and which permissions you need.
 - [Access](access.md): the two sign-in layers, roles, scopes and how they are enforced.
 - [Alerts](alerts.md): the rules, their defaults, the alert lifecycle and delivery.
 - [Architecture](architecture.md): components, data sources and storage.

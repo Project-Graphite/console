@@ -1,6 +1,6 @@
 # Troubleshooting
 
-This page lists known symptoms of Graphite Console, their causes and their resolutions.
+
 
 | Symptom | Cause | Resolution |
 | :--- | :--- | :--- |

@@ -64,7 +64,7 @@ export async function checkHub(rules: Rules) {
       {
         key: 'hub:metrics',
         title: 'The console cannot read the hub metrics',
-        detail: `The hub answered ${response.status}; DEPLOY_REPORT_SECRET must match in the console and hub env files.`,
+        detail: `The hub returned ${response.status}. Make sure DEPLOY_REPORT_SECRET matches in the console and hub env files.`,
       },
     ];
   }

@@ -82,7 +82,7 @@ function Rules({ data, owner, onSaved }: { data: AlertsData; owner: boolean; onS
           </colgroup>
           <thead>
             <tr>
-              <th>alert when</th>
+              <th>Condition</th>
               <th>threshold</th>
               <th>held for</th>
               <th aria-label="save" />
@@ -115,7 +115,7 @@ function Issue({ alert, repo }: { alert: Alert; repo: string }) {
 export function Alerts({ owner }: { owner: boolean }) {
   const { data, error, reload } = usePoll<AlertsData>('/api/alerts', 10_000);
   if (error && !data) {
-    return <ErrorState onRetry={() => void reload()} title="The console could not read its alerts">{error.message}</ErrorState>;
+    return <ErrorState onRetry={() => void reload()} title="Could not load alerts">{error.message}</ErrorState>;
   }
   if (!data) {
     return null;
@@ -130,7 +130,7 @@ export function Alerts({ owner }: { owner: boolean }) {
             stats={[
               { label: 'Active', value: data.active.length ? `${data.active.length} active` : 'all clear', pill: data.active.length ? 'red' : 'green' },
               { label: 'Resolved, last 7 days', value: data.recent.length },
-              { label: 'Rules on', value: `${on} of ${data.rules.length}` },
+              { label: 'Enabled', value: `${on} of ${data.rules.length}` },
               { label: 'Checked', value: 'every 10 s' },
               { label: 'Email', value: data.emailing ? 'on' : 'off', detail: data.emailing ? undefined : 'needs SMTP_URL and ALERTS_EMAIL', pill: data.emailing ? 'green' : 'gray' },
               { label: 'GitHub issues', value: data.notifying ? 'on' : 'off', detail: data.notifying ? data.repo : 'needs ALERTS_TOKEN', pill: data.notifying ? 'green' : 'gray' },

@@ -55,7 +55,7 @@ export async function downloadFile(response: ServerResponse, name: string, relat
   const file = await inside(name, relative);
   const info = await stat(file);
   if (!info.isFile()) {
-    throw new Refusal(400, 'Only a file can be downloaded.');
+    throw new Refusal(400, 'Select a file to download.');
   }
   response.writeHead(200, {
     'Content-Type': 'application/octet-stream',
@@ -68,7 +68,7 @@ export async function downloadFile(response: ServerResponse, name: string, relat
 
 export async function createVolume(name: unknown) {
   if (typeof name !== 'string') {
-    throw new Refusal(400, 'Name the volume.');
+    throw new Refusal(400, 'Enter a volume name.');
   }
   check(name);
   await docker('POST', '/volumes/create', { Name: name, Labels: { 'graphite.created-by': 'console' } });

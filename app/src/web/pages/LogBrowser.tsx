@@ -248,7 +248,7 @@ export function LogBrowser() {
               </li>
             ))}
           </ol>
-          {lines.length === 0 && !error && <p className="mono-sm text-faint">No line matches.</p>}
+          {lines.length === 0 && !error && <p className="mono-sm text-faint">No matching logs.</p>}
           {more && (
             <div className="flex justify-center">
               <Button onClick={() => void older()} size="small">

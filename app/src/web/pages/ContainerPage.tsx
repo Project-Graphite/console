@@ -37,7 +37,7 @@ function Actions({ container, project, sleeps }: { container: Container; project
           onConfirm={() => run(`/api/containers/${container.id}/${confirm}`, confirm === 'stop' ? 'Stopped.' : 'Restarted.')}
           title={`${confirm === 'stop' ? 'Stop' : 'Restart'} ${container.name}?`}
         >
-          {confirm === 'stop' ? 'It stays stopped until you start it or the project deploys again.' : 'It goes down for a moment while it restarts.'}
+          {confirm === 'stop' ? 'The container stays stopped until you start it or redeploy the project.' : 'The container will be briefly unavailable during restart.'}
         </ConfirmDialog>
       )}
     </div>
@@ -78,13 +78,13 @@ export function ContainerPage({ id, user }: { id: string; user: User }) {
   const container = project?.containers.find((candidate) => candidate.id.startsWith(id));
 
   if (error && !data) {
-    return <ErrorState title="The console could not read the VPS">{error.message}</ErrorState>;
+    return <ErrorState title="Could not load VPS status">{error.message}</ErrorState>;
   }
   if (!data) {
     return null;
   }
   if (!container || !project) {
-    return <ErrorState title="No such container">It may have been removed or recreated by a deploy.</ErrorState>;
+    return <ErrorState title="Container not found">A deployment may have removed or recreated this container.</ErrorState>;
   }
   const writable = can(user, `project:${project.slug}`);
 
