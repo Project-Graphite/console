@@ -137,7 +137,7 @@ export function Backups() {
   const overview = usePoll<Overview>('/api/overview', 60_000);
   const [restoring, setRestoring] = useState<BackupSummary>();
   if (error && !data) {
-    return <ErrorState onRetry={() => void reload()} title="Could not load backups">{error.message}</ErrorState>;
+    return <ErrorState onRetry={() => void reload()} title="Backups unavailable">{error.message}</ErrorState>;
   }
   if (!data) {
     return null;
@@ -250,7 +250,7 @@ export function Backups() {
           title={`Restore ${restoring.project} from ${clock(stampDate(restoring.stamp).getTime())}?`}
           tone="danger"
         >
-          Restoring this archive stops the project, replaces its databases and volumes, then restarts it. All changes since the backup will be lost.
+          Restoring the archive stops the project, replaces its databases and volumes, then restarts it. All changes since the backup will be lost.
         </ConfirmDialog>
       )}
     </div>

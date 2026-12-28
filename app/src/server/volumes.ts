@@ -23,7 +23,7 @@ export async function inside(name: string, relative: string, volumes = path.join
   }
   const target = path.resolve(root, relative);
   if (target !== root && !target.startsWith(root + path.sep)) {
-    throw new Refusal(403, 'That path leads out of the volume.');
+    throw new Refusal(403, 'Path leads out of the volume.');
   }
   let current = root;
   for (const part of path.relative(root, target).split(path.sep).filter(Boolean)) {
@@ -32,7 +32,7 @@ export async function inside(name: string, relative: string, volumes = path.join
       throw new Refusal(404, `There is no ${relative} in ${name}.`);
     });
     if (info.isSymbolicLink()) {
-      throw new Refusal(403, 'That path leads out of the volume.');
+      throw new Refusal(403, 'Path leads out of the volume.');
     }
   }
   return target;

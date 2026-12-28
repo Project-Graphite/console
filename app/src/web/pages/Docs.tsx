@@ -53,7 +53,7 @@ export function Docs({ path }: { path: string }) {
   }, [current]);
 
   if (error && !data) {
-    return <ErrorState onRetry={() => void reload()} title="Could not load the handbook">{error.message}</ErrorState>;
+    return <ErrorState onRetry={() => void reload()} title="Handbook unavailable">{error.message}</ErrorState>;
   }
   if (!data) {
     return null;

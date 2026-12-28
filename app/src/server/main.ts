@@ -66,14 +66,14 @@ async function requireNow(request: http.IncomingMessage, user: User, scope: stri
   const role = await roleNow(githubToken(request));
   if (!allows(role, user.login, scope)) {
     closeRevoked(user.login, role);
-    throw new Refusal(403, role ? `You do not have write access to ${scope.replace(/^\w+:/, '')}.` : 'You are no longer an organisation member. Sign in again.');
+    throw new Refusal(403, role ? `No write access to ${scope.replace(/^\w+:/, '')}` : 'You are no longer an organisation member. Sign in again.');
   }
   return role!;
 }
 
 async function requireOwnerNow(request: http.IncomingMessage) {
   if ((await roleNow(githubToken(request))) !== 'owner') {
-    throw new Refusal(403, 'Only organisation owners can do that.');
+    throw new Refusal(403, 'Organisation owners only');
   }
 }
 
@@ -129,7 +129,7 @@ async function body(request: http.IncomingMessage) {
   for await (const chunk of request) {
     text += chunk;
     if (text.length > 65_536) {
-      throw new Refusal(413, 'The request is too large.');
+      throw new Refusal(413, 'Request too large');
     }
   }
   return JSON.parse(text || '{}') as unknown;
@@ -243,7 +243,7 @@ async function api(user: User, request: http.IncomingMessage, url: URL) {
   }
   if (route === 'GET /api/backups') {
     if (!user.owner) {
-      throw new Refusal(403, 'Only organisation owners can do that.');
+      throw new Refusal(403, 'Organisation owners only');
     }
     const [projects, schedule, recent] = await Promise.all([listBackups(), readSchedule(), requests()]);
     return { projects, schedule, next: schedule.enabled ? nextRun(schedule, Date.now()) : null, requests: recent };
@@ -288,7 +288,7 @@ async function api(user: User, request: http.IncomingMessage, url: URL) {
   }
   if (route === 'POST /api/alerts/test') {
     await requireOwnerNow(request);
-    await email('Test alert from Graphite Console', `${user.login} sent this test from ${config.appUrl}/#/alerts.`);
+    await email('Test alert from Graphite Console', `${user.login} sent a test from ${config.appUrl}/#/alerts.`);
     return { ok: true };
   }
   if (route === 'GET /api/logs') {
@@ -380,7 +380,7 @@ async function api(user: User, request: http.IncomingMessage, url: URL) {
   }
   if (route === 'GET /api/admin/members') {
     if (!user.owner) {
-      throw new Refusal(403, 'Only organisation owners can do that.');
+      throw new Refusal(403, 'Organisation owners only');
     }
     return members(request, user);
   }

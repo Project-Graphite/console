@@ -37,7 +37,7 @@ export function hostConditions(host: Pick<HostLive, 'cpu' | 'cpus' | 'memory' | 
     .filter((check) => rules[check.kind].enabled && check.percent > rules[check.kind].threshold)
     .map((check) => ({
       key: check.key,
-      title: `The VPS ${check.label} is ${Math.round(check.percent)}% used`,
+      title: `VPS ${check.label} ${Math.round(check.percent)}% used`,
       detail: `Over ${rules[check.kind].threshold}%: ${check.detail}`,
       for: duration(rules[check.kind]),
     }));
@@ -50,7 +50,7 @@ export function containerConditions(views: ContainerView[], inspects: Map<string
       continue;
     }
     const inspect = inspects.get(container.id);
-    const oom = inspect?.State.OOMKilled ? ' It was killed for running out of memory.' : '';
+    const oom = inspect?.State.OOMKilled ? ' Killed for running out of memory.' : '';
     if (container.state !== 'running' && rules['container-down'].enabled) {
       found.push({ key: `down:${container.name}`, title: `${container.name} is ${container.state}`, detail: `${container.status}.${oom}`, for: duration(rules['container-down']) });
     } else if (container.health === 'unhealthy' && rules['container-unhealthy'].enabled) {

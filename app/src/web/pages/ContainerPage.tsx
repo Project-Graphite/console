@@ -78,13 +78,13 @@ export function ContainerPage({ id, user }: { id: string; user: User }) {
   const container = project?.containers.find((candidate) => candidate.id.startsWith(id));
 
   if (error && !data) {
-    return <ErrorState title="Could not load VPS status">{error.message}</ErrorState>;
+    return <ErrorState title="VPS status unavailable">{error.message}</ErrorState>;
   }
   if (!data) {
     return null;
   }
   if (!container || !project) {
-    return <ErrorState title="Container not found">A deployment may have removed or recreated this container.</ErrorState>;
+    return <ErrorState title="Container not found">A deployment may have removed or recreated the container.</ErrorState>;
   }
   const writable = can(user, `project:${project.slug}`);
 

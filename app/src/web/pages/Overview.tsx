@@ -155,7 +155,7 @@ export function Overview() {
   const frame = useLive().at(-1);
   const host = frame?.host ?? data?.host;
   if (error && !data) {
-    return <ErrorState onRetry={() => void reload()} title="Could not load VPS status">{error.message}</ErrorState>;
+    return <ErrorState onRetry={() => void reload()} title="VPS status unavailable">{error.message}</ErrorState>;
   }
   return (
     <div className="space-y-6">

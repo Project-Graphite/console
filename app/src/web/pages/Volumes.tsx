@@ -81,7 +81,7 @@ function Browser({ volume, onClose }: { volume: string; onClose: () => void }) {
               ))}
             </tbody>
           </table>
-          {entries?.length === 0 && <p className="mono-sm py-2 text-faint">This folder is empty.</p>}
+          {entries?.length === 0 && <p className="mono-sm py-2 text-faint">Folder is empty</p>}
           {!entries && !error && <p className="mono-sm py-2 text-faint">Reading…</p>}
         </div>
       </div>
@@ -117,7 +117,7 @@ export function Volumes({ owner }: { owner: boolean }) {
   const [creating, setCreating] = useState(false);
   const [removing, setRemoving] = useState<Volume>();
   if (error && !data) {
-    return <ErrorState title="Could not load volumes">{error.message}</ErrorState>;
+    return <ErrorState title="Volumes unavailable">{error.message}</ErrorState>;
   }
   const volumes = [...(data?.volumes ?? [])].sort((a, b) => b.size - a.size);
   const largest = Math.max(1, ...volumes.map((volume) => volume.size));

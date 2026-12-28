@@ -48,7 +48,7 @@ export function Release({ slug, onChanged }: { slug: string; onChanged: () => vo
           <span className="ml-auto">
             <ActionButton
               disabled={!data.enabled || !chosen || chosen === data.current}
-              labels={{ idle: 'Deploy this version', busy: 'Committing…', done: 'Deploying', failed: 'Retry' }}
+              labels={{ idle: 'Deploy version', busy: 'Committing…', done: 'Deploying', failed: 'Retry' }}
               run={() => post(`/api/projects/${slug}/release`, { tag: chosen }).then(refresh)}
               variant="primary"
             />

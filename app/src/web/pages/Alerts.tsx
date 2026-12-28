@@ -115,7 +115,7 @@ function Issue({ alert, repo }: { alert: Alert; repo: string }) {
 export function Alerts({ owner }: { owner: boolean }) {
   const { data, error, reload } = usePoll<AlertsData>('/api/alerts', 10_000);
   if (error && !data) {
-    return <ErrorState onRetry={() => void reload()} title="Could not load alerts">{error.message}</ErrorState>;
+    return <ErrorState onRetry={() => void reload()} title="Alerts unavailable">{error.message}</ErrorState>;
   }
   if (!data) {
     return null;

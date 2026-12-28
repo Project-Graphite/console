@@ -500,7 +500,7 @@ export function Logs({ collapsible = false, container, name, open = true, runnin
               <>
                 <p className="text-ink">No logs yet</p>
                 <p className="text-sm text-faint">
-                  {status === 'stopped' ? 'The container is stopped. Logs resume when it starts.' : 'Logs will appear here when the container produces output.'}
+                  {status === 'stopped' ? 'Container stopped. Logs resume when it starts.' : 'Logs will appear here when the container produces output.'}
                 </p>
               </>
             )}

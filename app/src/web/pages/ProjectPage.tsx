@@ -35,7 +35,7 @@ export function ProjectPage({ slug, user }: { slug: string; user: User }) {
   const { data: project, error, reload } = usePoll<ProjectDetail>(`/api/projects/${slug}`);
   const [secretsOpen, setSecretsOpen] = usePreference('console.project.secrets', false);
   if (error && !project) {
-    return <ErrorState title={`Could not load ${slug}`}>{error.message}</ErrorState>;
+    return <ErrorState title={`${slug} unavailable`}>{error.message}</ErrorState>;
   }
   if (!project) {
     return null;

@@ -105,7 +105,7 @@ export function Admin() {
   const overview = usePoll<Overview>('/api/overview', 60_000);
   const [editing, setEditing] = useState<string>();
   if (members.error && !members.data) {
-    return <ErrorState onRetry={() => void members.reload()} title="Could not load members">{members.error.message}</ErrorState>;
+    return <ErrorState onRetry={() => void members.reload()} title="Members unavailable">{members.error.message}</ErrorState>;
   }
   const projects = (overview.data?.projects ?? []).map((project) => project.slug);
   const list = members.data ?? [];

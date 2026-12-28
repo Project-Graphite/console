@@ -10,7 +10,7 @@ export function Images({ user }: { user: User }) {
   const [result, setResult] = useState<{ reclaimed: number; removed: number }>();
 
   if (images.error && !images.data) {
-    return <ErrorState title="Could not load images">{images.error.message}</ErrorState>;
+    return <ErrorState title="Images unavailable">{images.error.message}</ErrorState>;
   }
 
   const unused = (images.data ?? []).filter((image) => image.usedBy.length === 0);
