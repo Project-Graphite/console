@@ -81,7 +81,7 @@ function Browser({ volume, onClose }: { volume: string; onClose: () => void }) {
               ))}
             </tbody>
           </table>
-          {entries?.length === 0 && <p className="mono-sm py-2 text-faint">This folder is empty.</p>}
+          {entries?.length === 0 && <p className="mono-sm py-2 text-faint">Folder is empty</p>}
           {!entries && !error && <p className="mono-sm py-2 text-faint">Reading…</p>}
         </div>
       </div>
@@ -117,7 +117,7 @@ export function Volumes({ owner }: { owner: boolean }) {
   const [creating, setCreating] = useState(false);
   const [removing, setRemoving] = useState<Volume>();
   if (error && !data) {
-    return <ErrorState title="The console could not list volumes">{error.message}</ErrorState>;
+    return <ErrorState title="Volumes unavailable">{error.message}</ErrorState>;
   }
   const volumes = [...(data?.volumes ?? [])].sort((a, b) => b.size - a.size);
   const largest = Math.max(1, ...volumes.map((volume) => volume.size));
@@ -225,7 +225,7 @@ export function Volumes({ owner }: { owner: boolean }) {
           title={`Delete ${removing.name}?`}
           tone="danger"
         >
-          Its {bytes(Math.max(0, removing.size))} of data are deleted from the server. It will not be in any new backup. An older archive on the Backups page may still hold a copy until it expires.
+          Deletes {bytes(Math.max(0, removing.size))} from the server and excludes this volume from future backups. Older archives on the Backups page may contain a copy until they expire.
         </ConfirmDialog>
       )}
     </div>

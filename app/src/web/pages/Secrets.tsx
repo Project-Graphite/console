@@ -123,12 +123,12 @@ function SecretSheet({ prefix, secret, onClose, onSaved }: { prefix: string; sec
     } else if (target?.[2]) {
       send(`/api/secrets/${target[1]}`, { name: target[2], description, type, value }, onSaved);
     } else {
-      setError('A name is /<project>/<NAME>, the last segment in capitals, digits and underscores.');
+      setError('Use /<project>/<NAME>. Start the name with an uppercase letter or underscore, then use uppercase letters, digits or underscores.');
     }
   };
   const importLines = (preview: boolean) => {
     if (!target) {
-      setError('The path is /<project>/.');
+      setError('Use /<project>/.');
       return;
     }
     send<{ names: string[] }>(`/api/secrets/${target[1]}/import`, { text: lines, preview }, (result) => (preview ? setNames(result.names) : onSaved()));
@@ -199,7 +199,7 @@ export function SecretList({ project, framed = true }: { project?: string; frame
   const [deleting, setDeleting] = useState(false);
   const [message, setMessage] = useState<string>();
   if (error && !data) {
-    return <ErrorState onRetry={() => void reload()} title="The console could not read the secrets">{error.message}</ErrorState>;
+    return <ErrorState onRetry={() => void reload()} title="Secrets unavailable">{error.message}</ErrorState>;
   }
   if (!data) {
     return null;
@@ -323,7 +323,7 @@ export function SecretList({ project, framed = true }: { project?: string; frame
           ))}
         </table>
       </div>
-      {rows.length === 0 && <p className="mono-sm text-faint">{active(filters) ? 'No secret matches these filters.' : 'No secret yet.'}</p>}
+      {rows.length === 0 && <p className="mono-sm text-faint">{active(filters) ? 'No matching secrets' : 'No secret yet.'}</p>}
       {creating && (
         <SecretSheet
           onClose={() => setCreating(false)}
@@ -336,7 +336,7 @@ export function SecretList({ project, framed = true }: { project?: string; frame
       )}
       {deleting && (
         <ConfirmDialog confirmLabel="Delete" onClose={() => setDeleting(false)} onConfirm={remove} title={`Delete ${selected.length} secret${selected.length === 1 ? '' : 's'}?`} tone="danger">
-          Removes {selected.join(', ')} from the store and the project's env file, with all history. A running project keeps what it has until it redeploys.
+          Deletes {selected.join(', ')} and all their versions from the store and removes them from the affected env files. Running projects keep the values until their next deployment.
         </ConfirmDialog>
       )}
     </section>
@@ -445,7 +445,7 @@ export function SecretPage({ project, name, tab, user }: { project: string; name
   const [editing, setEditing] = useState(false);
   const [deleting, setDeleting] = useState(false);
   if (error && !secret) {
-    return <ErrorState title={`The console could not read /${project}/${name}`}>{error.message}</ErrorState>;
+    return <ErrorState title={`/${project}/${name} unavailable`}>{error.message}</ErrorState>;
   }
   if (!secret) {
     return null;
@@ -515,7 +515,7 @@ export function SecretPage({ project, name, tab, user }: { project: string; name
           title={`Delete /${project}/${name}?`}
           tone="danger"
         >
-          It leaves the store and the project's env file, with its history. A running project keeps the value until it redeploys.
+          Deletes the secret and its history from the store and removes it from the project's env file. The running project keeps the value until the next deployment.
         </ConfirmDialog>
       )}
     </div>

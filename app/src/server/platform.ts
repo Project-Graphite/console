@@ -120,14 +120,14 @@ async function commit(slug: string, name: string, value: string | null, message:
 
 export function setVersion(slug: string, tag: unknown, login: string) {
   if (typeof tag !== 'string' || !tagPattern.test(tag)) {
-    throw new Refusal(400, 'A version is a sha- tag.');
+    throw new Refusal(400, 'Use sha- followed by 7 to 40 lowercase hexadecimal digits.');
   }
   return commit(slug, 'IMAGE_TAG', tag, `chore(${slug}): deploy ${tag} from the console by ${login}`);
 }
 
 export function setEnabled(slug: string, enabled: unknown, login: string) {
   if (typeof enabled !== 'boolean') {
-    throw new Refusal(400, 'Say whether the project is enabled.');
+    throw new Refusal(400, 'Set enabled to true or false.');
   }
   return commit(slug, 'ENABLED', enabled ? null : 'false', `chore(${slug}): ${enabled ? 'enable' : 'disable'} from the console by ${login}`);
 }

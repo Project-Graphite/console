@@ -1,6 +1,6 @@
 # Installation
 
-This page describes how to run Graphite Console locally against your own Docker Engine.
+Run Graphite Console locally with your Docker Engine.
 
 > [!WARNING]
 > The local console runs privileged and talks to your own Docker. Its container actions, terminals and host shell act on your machine.

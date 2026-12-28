@@ -21,14 +21,14 @@ export const ruleKinds = {
   'host-memory': { label: 'Host memory above', unit: '%', threshold: 90, minutes: 2 },
   'host-swap': { label: 'Swap above', unit: '%', threshold: 80, minutes: 2 },
   'host-disk': { label: 'Disk above', unit: '%', threshold: 85, minutes: 2 },
-  'container-cpu': { label: 'A container above its CPU limit by', unit: '%', threshold: 90, minutes: 5 },
-  'container-memory': { label: 'A container above its memory limit by', unit: '%', threshold: 90, minutes: 2 },
-  'container-down': { label: 'A container stopped', unit: null, threshold: 0, minutes: 1 },
-  'container-unhealthy': { label: 'A container unhealthy', unit: null, threshold: 0, minutes: 1 },
-  'container-restarts': { label: 'A container restarted in 10 minutes, times', unit: 'restarts', threshold: 3, minutes: 0 },
+  'container-cpu': { label: 'Container CPU usage above', unit: '%', threshold: 90, minutes: 5 },
+  'container-memory': { label: 'Container memory usage above', unit: '%', threshold: 90, minutes: 2 },
+  'container-down': { label: 'Container stopped', unit: null, threshold: 0, minutes: 1 },
+  'container-unhealthy': { label: 'Container unhealthy', unit: null, threshold: 0, minutes: 1 },
+  'container-restarts': { label: 'Container restarts in 10 minutes', unit: 'restarts', threshold: 3, minutes: 0 },
   'backup-late': { label: 'A project without a backup for', unit: 'hours', threshold: 26, minutes: 0 },
-  'hub-errors': { label: 'Hub requests failing over five minutes above', unit: '%', threshold: 1, minutes: 0 },
-  'hub-ready': { label: 'Hub readiness failing, checks in a row', unit: 'checks', threshold: 2, minutes: 0 },
+  'hub-errors': { label: 'Hub error rate over 5 minutes above', unit: '%', threshold: 1, minutes: 0 },
+  'hub-ready': { label: 'Consecutive failed Hub checks', unit: 'checks', threshold: 2, minutes: 0 },
 } as const;
 
 export type RuleKind = keyof typeof ruleKinds;

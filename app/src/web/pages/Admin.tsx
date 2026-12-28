@@ -8,20 +8,20 @@ import { Switch } from '../components/Switch';
 import { usePoll } from '../usePoll';
 
 const areas = [
-  { scope: '*', label: 'Everything', detail: 'every project, the host shell and images; secrets still need their own grant' },
-  { scope: 'area:shell', label: 'Host shell', detail: 'the operator shell on the VPS, with read-only docker' },
-  { scope: 'area:images', label: 'Images', detail: 'remove unused images' },
+  { scope: '*', label: 'All projects and tools', detail: 'All projects, host shell and images. Grant secret access separately.' },
+  { scope: 'area:shell', label: 'Host shell', detail: 'VPS operator shell with read-only Docker access' },
+  { scope: 'area:images', label: 'Images', detail: 'Remove unused images' },
 ];
 
 function summary(scopes: string[]) {
   const projects = scopes.filter((scope) => scope.startsWith('project:')).length;
   const secrets = scopes.filter((scope) => scope.startsWith('secrets:')).length;
   return [
-    ...(scopes.includes('*') ? ['everything'] : []),
+    ...(scopes.includes('*') ? ['all projects, shell and images'] : []),
     ...(scopes.includes('area:shell') ? ['host shell'] : []),
     ...(scopes.includes('area:images') ? ['images'] : []),
     ...(projects && !scopes.includes('*') ? [`${projects} project${projects > 1 ? 's' : ''}`] : []),
-    ...(secrets ? [`secrets of ${secrets}`] : []),
+    ...(secrets ? [`secrets (${secrets} ${secrets > 1 ? 'projects' : 'project'})`] : []),
   ];
 }
 
@@ -105,7 +105,7 @@ export function Admin() {
   const overview = usePoll<Overview>('/api/overview', 60_000);
   const [editing, setEditing] = useState<string>();
   if (members.error && !members.data) {
-    return <ErrorState onRetry={() => void members.reload()} title="The console could not list the members">{members.error.message}</ErrorState>;
+    return <ErrorState onRetry={() => void members.reload()} title="Members unavailable">{members.error.message}</ErrorState>;
   }
   const projects = (overview.data?.projects ?? []).map((project) => project.slug);
   const list = members.data ?? [];
@@ -158,11 +158,11 @@ export function Admin() {
                     <td>
                       <span className="flex flex-wrap gap-1">
                         {entry.owner ? (
-                          <TagChip color="teal" label="everything" />
+                          <TagChip color="teal" label="Full access" />
                         ) : summary(entry.scopes).length ? (
                           summary(entry.scopes).map((label) => <TagChip color="blue" key={label} label={label} />)
                         ) : (
-                          <TagChip label="read only" />
+                          <TagChip label="read-only" />
                         )}
                       </span>
                     </td>

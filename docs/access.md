@@ -1,6 +1,6 @@
 # Access
 
-Access is the model that decides who can sign in to Graphite Console and what each person can change.
+Cloudflare Access and GitHub verify membership. Roles and scopes determine what you can do.
 
 ![Cloudflare Access, GitHub sign-in, role check, scope check, action](images/access-checks.png)
 
@@ -13,7 +13,9 @@ Sessions last one hour, then the page signs in through GitHub again without a pr
 
 ## Roles
 
-Every organisation member can read everything except Admin, Secrets, Backups, volume files, releases and the host shell. Owners have everything, including the root shell, and only they see Admin. What a member can change is set per member on the Admin page and stored in `access.db`.
+Members can view most pages by default. Owners have full access, including Admin, backups, volume files, releases and the root shell.
+
+Only owners can use Admin to grant project, image, operator shell and secret access. Grants are stored in `access.db`.
 
 ## Scopes
 
@@ -29,6 +31,8 @@ A scope must match `*`, `area:images`, `area:shell`, `project:<slug>` or `secret
 
 ## Enforcement
 
-Every change, such as start, stop, restart, prune, a terminal, the host shell, an open port or saving access, asks GitHub for the user's role, at most once a minute, and reads the stored scopes before it runs. When the user may no longer do it, the request is refused and their open terminals for it close. Removing access on the Admin page closes those terminals at once. Open terminals are rechecked every hour.
+Before allowing an action, the console checks stored scopes and verifies the GitHub role at most once a minute. This covers container controls, image removal, terminals, the host shell, ports and access changes.
+
+If access expires, the console refuses the action and closes affected terminals. Revoking access in Admin closes them immediately. Open terminals are also checked hourly.
 
 Non-GET requests under `/api/` must be same-origin. In production, WebSocket upgrades must carry the console's own `Origin`.

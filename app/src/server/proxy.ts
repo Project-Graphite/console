@@ -41,7 +41,7 @@ export async function open(request: http.IncomingMessage, response: http.ServerR
       reply.pipe(response);
     },
   );
-  upstream.on('error', (error) => response.writeHead(502).end(`Could not reach port ${target.port}: ${error.message}`));
+  upstream.on('error', (error) => response.writeHead(502).end(`Port ${target.port} unreachable: ${error.message}`));
   request.pipe(upstream);
 }
 

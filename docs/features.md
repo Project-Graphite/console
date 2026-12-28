@@ -1,6 +1,6 @@
 # Features
 
-This page describes each feature of Graphite Console, its behaviour and its limits.
+
 
 ## Overview
 
@@ -34,7 +34,7 @@ A container terminal is an xterm.js session over a WebSocket into a Docker exec 
 
 ## Images and volumes
 
-The Images page lists images with their tags, size, creation time and the containers using them. `area:images` access removes every image no container uses, tagged or not, through `POST /api/prune`.
+The Images page shows tags, size, creation time and which containers use each image. Members with `area:images` can remove all unused images, including tagged ones, through `POST /api/prune`.
 
 Owners can create volumes, browse a volume's files and delete a volume.
 
@@ -58,7 +58,7 @@ Without `SECRETS_KEY` the store answers 503.
 
 ## Backups
 
-Owners manage backups on the Backups page. The page lists archives per project with their verification state, runs a backup, restores an archive, imports an archive and edits the schedule.
+On the Backups page, owners can check archive verification, request a backup, restore or import an archive and edit the schedule.
 
 | Schedule field | Default | Allowed values |
 | :--- | :--- | :--- |
@@ -79,4 +79,4 @@ The Docs page lists Markdown pages from `DOCS_REPO`, ordered by the links in its
 
 ## Admin
 
-Owners see the Admin page, which lists organisation members with their access scopes and last sign-in, and edits the scopes. See [Access](access.md).
+Owners use Admin to view members, check their last sign-in and edit access scopes. See [Access](access.md).

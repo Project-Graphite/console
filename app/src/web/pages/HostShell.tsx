@@ -14,7 +14,7 @@ export function HostShell({ owner }: { owner: boolean }) {
       >
         <span className="flex flex-wrap items-center gap-2">
           <TagChip color={root ? 'red' : 'blue'} label={root ? 'root' : 'operator'} />
-          <TagChip color="gray" label={root ? 'guarded, every command logged' : 'read-only docker, every command logged'} />
+          <TagChip color="gray" label={root ? 'Guard on, every command logged' : 'Read-only Docker access, every command logged'} />
         </span>
       </PageHeader>
       <LazyTerminal key={root ? 'root' : 'operator'} path={root ? '/ws/host?mode=root' : '/ws/host'} />
@@ -29,7 +29,7 @@ export function HostShell({ owner }: { owner: boolean }) {
           title="Open a root shell on the VPS?"
           tone="danger"
         >
-          Every command runs as root on production. The guard blocks commands that would take down the VPS or the console and asks before destructive ones, but it is a guard rail, not a sandbox. Every command is logged with your login.
+          Commands run as root in production and are logged with your login. The guard blocks commands that would take down the VPS or console and asks before destructive actions. It is not a sandbox.
         </ConfirmDialog>
       )}
     </div>

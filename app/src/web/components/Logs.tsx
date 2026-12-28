@@ -412,7 +412,7 @@ export function Logs({ collapsible = false, container, name, open = true, runnin
                   Text view
                 </MenuCheck>
                 <MenuCheck checked={colors} onClick={() => setColors(!colors)}>
-                  Color by level
+                  Colour by level
                 </MenuCheck>
                 <ListSubheader className="bg-transparent leading-8">Log levels</ListSubheader>
                 {levels.map((level) => (
@@ -442,7 +442,7 @@ export function Logs({ collapsible = false, container, name, open = true, runnin
                     close();
                     navigator.clipboard.writeText(displayed()).then(
                       () => flash('Logs copied.'),
-                      () => flash('The browser refused clipboard access.'),
+                      () => flash('Allow clipboard access in your browser or download the logs.'),
                     );
                   }}
                 >
@@ -500,7 +500,7 @@ export function Logs({ collapsible = false, container, name, open = true, runnin
               <>
                 <p className="text-ink">No logs yet</p>
                 <p className="text-sm text-faint">
-                  {status === 'stopped' ? 'The container is stopped. Logs resume when it starts.' : 'Logs will appear here when the container produces output.'}
+                  {status === 'stopped' ? 'Container stopped. Logs resume when it starts.' : 'Logs will appear here when the container produces output.'}
                 </p>
               </>
             )}

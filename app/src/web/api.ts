@@ -277,7 +277,7 @@ async function request<T>(method: string, path: string, body?: unknown) {
     throw new Unauthorized();
   }
   if (!response.ok) {
-    throw new Error((await response.text()) || `The console answered ${response.status}.`);
+    throw new Error((await response.text()) || `Request failed (HTTP ${response.status}).`);
   }
   return (await response.json()) as T;
 }

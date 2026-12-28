@@ -1,6 +1,6 @@
 # Troubleshooting
 
-This page lists known symptoms of Graphite Console, their causes and their resolutions.
+
 
 | Symptom | Cause | Resolution |
 | :--- | :--- | :--- |
@@ -13,6 +13,6 @@ This page lists known symptoms of Graphite Console, their causes and their resol
 | A change answers `403` "Cross-origin requests are refused". | A non-GET request came from another origin. | Send the request from the console page at `APP_URL`. |
 | A WebSocket is refused with `403` in production. | The `Origin` header differs from `APP_URL`. | Open the console at `APP_URL`. |
 | Deleting a secret answers `409`. | The applied `compose.yaml` still requires it. | Remove the reference from `compose.yaml` and redeploy, then delete the secret. |
-| The alert "The console cannot read the hub metrics" is open. | `DEPLOY_REPORT_SECRET` differs between the console and the Hub. | Set the same value in both environments. |
+| The alert "Hub metrics unavailable" is open. | `DEPLOY_REPORT_SECRET` differs between the console and the Hub. | Set the same value in both environments. |
 | No alert issues appear on GitHub. | `ALERTS_TOKEN` is not set. | Set `ALERTS_TOKEN` with Issues read and write on `ALERTS_REPO`. |
 | Releases or the handbook answer `503` "need PLATFORM_APP_CLIENT_ID and PLATFORM_APP_PRIVATE_KEY". | The platform GitHub App variables are not set. | Set `PLATFORM_APP_CLIENT_ID` and `PLATFORM_APP_PRIVATE_KEY`. |

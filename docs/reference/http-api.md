@@ -28,7 +28,7 @@ Project, Images and Shell routes also accept `*`. Owners can use all of them. Se
 | `GET` | `/api/overview` | Member | Host snapshot, Docker usage, backup summary and every project. |
 | `GET` | `/api/projects/<slug>` | Member | One project with its images, volumes and redeploy reasons. |
 | `GET` | `/api/history` | Member | Usage series. Parameters below. |
-| `GET` | `/api/images` | Member | Images with tags, size, creation time and users. |
+| `GET` | `/api/images` | Member | Images with tags, size, creation time and the containers using them. |
 | `GET` | `/api/disk` | Member | Docker disk usage. |
 | `GET` | `/api/alerts` | Member | Active and recent alerts, delivery state and rules. |
 | `GET` | `/api/logs` | Member | Stored logs. Parameters below. |

@@ -5,18 +5,14 @@
 <p align="center">One page for the server that runs Project Graphite.<br>Only members can open it, but anyone can read the code.</p>
 
 <p align="center">
-  <img src=".images/overview.svg" width="900" alt="A drawing of the Overview page with sample data: processor, memory, swap and disk, a chart of the last day and a list of projects">
+  <img src=".images/tour.webp" width="900" alt="A tour of the console with sample data: live usage charts, the page of a project and a search through live logs">
 </p>
 
-Once I was running our server myself, every question about it meant another SSH session. What's using all the memory?
-What did that container say before it stopped? Was last night's backup any good?
+Check server usage, search container logs and verify the status of recent backups.
 
-So this is the page I wanted instead. It says how the server is doing, and the team can restart a container, redeploy a
-project or open a terminal from the same place.
+With the right permissions, you can restart containers, redeploy projects and open terminals here.
 
-It runs at [console.project-graphite.com](https://console.project-graphite.com) behind Cloudflare Access. The picture
-above is a drawing with sample data, not the app. The details are in [the docs](docs/README.md), and there's more about it on
-[project-graphite.com/console](https://project-graphite.com/console).
+[Graphite Console](https://console.project-graphite.com) runs behind Cloudflare Access. The clip shows sample data. See [the docs](docs/README.md) or [project-graphite.com/console](https://project-graphite.com/console).
 
 ## What it does
 
@@ -40,7 +36,9 @@ flowchart LR
     Server --> GitHub[GitHub: docs, releases, alert issues]
 ```
 
-The server reads Docker and the host, samples host and containers every second, refreshes the container list whenever Docker reports a change, and keeps 30 days of per-minute history in SQLite under `/data`. The React page is built with `@project-graphite/ui`. Cloudflare Access admits only organisation members, and GitHub sign-in names the user. Organisation admins are owners, and every other member can only change what an owner granted them on the Admin page.
+The server samples host and container usage every second. It keeps 30 days of per-minute history in SQLite under `/data` and refreshes the container list on Docker events.
+
+The React interface uses `@project-graphite/ui`. Cloudflare Access checks membership and GitHub identifies the user. Organisation admins are owners. They grant other members access on the Admin page.
 
 ## Run it
 
@@ -48,7 +46,9 @@ The server reads Docker and the host, samples host and containers every second, 
 docker compose up --build
 ```
 
-Open http://localhost:3000. Only this machine can reach it, because locally there is no sign-in: `DEV_LOGIN` names the user and `DEV_ROLE=member` shows a member's view. The container is privileged and talks to your own Docker, so its actions affect your machine.
+Open http://localhost:3000 on this machine only. Local sign-in is disabled. `DEV_LOGIN` sets the user and `DEV_ROLE=member` shows the member view.
+
+The privileged container uses your Docker Engine. Actions affect your machine.
 
 For hot reload, keep that container running and serve the page from your machine:
 

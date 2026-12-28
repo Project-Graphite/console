@@ -2,7 +2,7 @@
 
 The Graphite Console server is configured through environment variables read in `app/src/server/config.ts`.
 
-Variables marked required stop the server with `<NAME> is required` when they are missing. This page lists names and defaults only. Values never belong in the repository.
+The server stops with `<NAME> is required` if a required variable is missing. Never commit secret values.
 
 ## Required
 

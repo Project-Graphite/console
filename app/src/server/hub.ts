@@ -25,7 +25,7 @@ export function hubConditions(failures: number, metrics: HubMetrics | undefined,
   const percent = metrics ? 100 * metrics.errorRate : 0;
   return [
     ...(rules['hub-ready'].enabled && failures >= rules['hub-ready'].threshold
-      ? [{ key: 'hub:ready', title: 'The hub is not ready', detail: `/health/ready failed ${failures} checks in a row.` }]
+      ? [{ key: 'hub:ready', title: 'Hub not ready', detail: `/health/ready failed ${failures} checks in a row.` }]
       : []),
     ...(metrics && rules['hub-errors'].enabled && percent > rules['hub-errors'].threshold
       ? [
@@ -63,8 +63,8 @@ export async function checkHub(rules: Rules) {
     return [
       {
         key: 'hub:metrics',
-        title: 'The console cannot read the hub metrics',
-        detail: `The hub answered ${response.status}; DEPLOY_REPORT_SECRET must match in the console and hub env files.`,
+        title: 'Hub metrics unavailable',
+        detail: `The hub returned ${response.status}. Make sure DEPLOY_REPORT_SECRET matches in the console and hub env files.`,
       },
     ];
   }

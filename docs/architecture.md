@@ -46,7 +46,7 @@ Graphite Console is a single Node server that serves a React page, reads Docker 
 
 ## Host shell
 
-The host shell is an exec into the console's own container that runs `nsenter` into the host's PID 1. That is why the container runs privileged with `pid: host`.
+The console starts the host shell by running `nsenter` from its container into the namespaces of host PID 1. This requires a privileged container with `pid: host`.
 
 ## Redeploy hints
 

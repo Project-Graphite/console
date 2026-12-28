@@ -1,10 +1,10 @@
 # Alerts
 
-Alerts are the conditions Graphite Console watches on the host, its containers, backups and the Hub, and the issues and emails it raises when one holds.
+Graphite Console monitors the host, containers, backups and Hub. Alerts can open GitHub issues and send email.
 
 ## Rules
 
-There are twelve rules. Each has a threshold and a duration in minutes. Owners change a rule or switch it off on the Alerts page. A duration of `0` means the rule has no duration of its own.
+Owners can edit or disable twelve rules on the Alerts page. Usage and container health rules can require a condition to last a set number of minutes. Set the duration to `0` for no delay.
 
 | Rule key | Condition | Default |
 | :--- | :--- | :--- |
@@ -12,14 +12,14 @@ There are twelve rules. Each has a threshold and a duration in minutes. Owners c
 | `host-memory` | Host memory above | 90% for 2 minutes |
 | `host-swap` | Swap above | 80% for 2 minutes |
 | `host-disk` | Disk above | 85% for 2 minutes |
-| `container-cpu` | A container above its CPU limit by | 90% for 5 minutes |
-| `container-memory` | A container above its memory limit by | 90% for 2 minutes |
-| `container-down` | A container stopped | 1 minute |
-| `container-unhealthy` | A container unhealthy | 1 minute |
-| `container-restarts` | A container restarted in 10 minutes, times | 3 restarts |
+| `container-cpu` | Container CPU usage above | 90% for 5 minutes |
+| `container-memory` | Container memory usage above | 90% for 2 minutes |
+| `container-down` | Container stopped | 1 minute |
+| `container-unhealthy` | Container unhealthy | 1 minute |
+| `container-restarts` | Container restarts in 10 minutes | 3 restarts |
 | `backup-late` | A project without a backup for | 26 hours |
-| `hub-errors` | Hub requests failing over five minutes above | 1% |
-| `hub-ready` | Hub readiness failing, checks in a row | 2 checks |
+| `hub-errors` | Hub error rate over 5 minutes above | 1% |
+| `hub-ready` | Consecutive failed Hub checks | 2 checks |
 
 Finished one-off jobs are not alerts. The two Hub rules run only when `DEPLOY_REPORT_SECRET` is set, because the console signs its requests to the Hub with it.
 
@@ -27,7 +27,7 @@ Rule updates are validated: the threshold is 0 to 100000, the minutes are 0 to 1
 
 ## Lifecycle
 
-A condition becomes an alert once it has held for its duration. It resolves after it has been clear for one minute. Active alerts show on the Overview and the Alerts page. History and rule settings are kept in `alerts.db`, with history kept for 30 days.
+An alert opens when its condition and any required duration are met. It resolves after one minute without the condition. Overview and Alerts show active alerts. `alerts.db` stores rule settings and 30 days of history.
 
 ## Delivery
 

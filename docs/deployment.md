@@ -1,6 +1,6 @@
 # Deployment
 
-This page describes how Graphite Console is built and run in production.
+
 
 ## Image
 
@@ -13,7 +13,7 @@ The CI pipeline (`.github/workflows/pipeline.yml`) calls the organisation's reus
 | Item | Value |
 | :--- | :--- |
 | Port | `3000` (`PORT`) |
-| Health check | `GET /healthz` answers `200` with `ok`. The Dockerfile defines no `HEALTHCHECK`. |
+| Health check | `GET /healthz` returns `200` with `ok`. |
 | Privilege | Privileged, with `pid: host`. |
 | Public address | https://console.project-graphite.com, behind Cloudflare Access |
 

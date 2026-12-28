@@ -1,6 +1,6 @@
 # Development
 
-This page describes the repository layout, the commands and the checks for Graphite Console.
+
 
 ## Repository layout
 
@@ -35,7 +35,7 @@ npx vitest run test/alerts.spec.ts
 
 ## Tests
 
-The specs in `app/test/` cover access, alerts, auth, backups, Docker, docs, history, host, hub, inventory, live, log store, platform, secrets, shell, terminal and volumes. The web page has no specs.
+The `app/test/` unit tests cover server access, alerts, authentication, backups, Docker, docs, history, host and Hub data, inventory, live updates, log storage, releases, secrets, shells, terminals and volumes.
 
 ## Continuous integration
 

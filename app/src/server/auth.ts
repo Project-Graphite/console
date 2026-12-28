@@ -168,7 +168,7 @@ export function login(response: ServerResponse) {
 
 export async function callback(request: IncomingMessage, response: ServerResponse, url: URL) {
   if (!url.searchParams.get('state') || url.searchParams.get('state') !== cookies(request)[stateCookie]) {
-    response.writeHead(400).end('The sign-in expired; start again.');
+    response.writeHead(400).end('Sign-in expired. Sign in again.');
     return;
   }
   const exchange = await fetch('https://github.com/login/oauth/access_token', {
@@ -183,7 +183,7 @@ export async function callback(request: IncomingMessage, response: ServerRespons
   });
   const { access_token: token } = (await exchange.json()) as { access_token?: string };
   if (!token) {
-    response.writeHead(400).end('GitHub refused the sign-in; start again.');
+    response.writeHead(400).end('GitHub denied access. Try signing in again.');
     return;
   }
   const user = await github<{ login: string }>('/user', token);

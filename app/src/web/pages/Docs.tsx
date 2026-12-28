@@ -53,7 +53,7 @@ export function Docs({ path }: { path: string }) {
   }, [current]);
 
   if (error && !data) {
-    return <ErrorState onRetry={() => void reload()} title="The console could not read the handbook">{error.message}</ErrorState>;
+    return <ErrorState onRetry={() => void reload()} title="Handbook unavailable">{error.message}</ErrorState>;
   }
   if (!data) {
     return null;
@@ -77,7 +77,7 @@ export function Docs({ path }: { path: string }) {
           <div className="doc-body" dangerouslySetInnerHTML={{ __html: html }} />
         </article>
       ) : (
-        <ErrorState title="No such page">{current} is not in the handbook.</ErrorState>
+        <ErrorState title="Page not found">{current} is not in the handbook.</ErrorState>
       )}
     </div>
   );
