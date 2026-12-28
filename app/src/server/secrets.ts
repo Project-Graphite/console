@@ -82,7 +82,7 @@ export function parseEnv(text: string) {
     }
     const match = entry.exec(text);
     if (!match) {
-      throw new Refusal(400, `Line ${text.slice(0, at).split('\n').length} is not NAME=value with a capitalised name.`);
+      throw new Refusal(400, `Line ${text.slice(0, at).split('\n').length} must use NAME=value with an uppercase name.`);
     }
     entries.set(
       match[1],
@@ -103,14 +103,14 @@ function secretFields(input: unknown) {
     throw new Refusal(400, 'Enter a description of up to 500 characters.');
   }
   if (!types.includes(type as SecretType)) {
-    throw new Refusal(400, 'The type is secure or plain.');
+    throw new Refusal(400, 'Choose Secure or Plain.');
   }
   return { name, description, type: type as SecretType, value };
 }
 
 function secretValue(value: unknown) {
   if (typeof value !== 'string' || !value.trim()) {
-    throw new Refusal(400, 'The value cannot be empty.');
+    throw new Refusal(400, 'Enter a value.');
   }
   return value.trim();
 }
@@ -262,7 +262,7 @@ export class SecretStore {
   private current(project: string, name: string) {
     const row = this.db.prepare('SELECT * FROM secrets WHERE project = ? AND name = ?').get(project, name) as Row | undefined;
     if (!row) {
-      throw new Refusal(404, `There is no /${project}/${name}.`);
+      throw new Refusal(404, `/${project}/${name} not found.`);
     }
     return row;
   }
@@ -364,7 +364,7 @@ export class SecretStore {
     this.checkProject(project);
     const { name, description, type, value } = secretFields(input);
     if (typeof name !== 'string' || !namePattern.test(name)) {
-      throw new Refusal(400, 'A name is capital letters, digits and underscores, and does not start with a digit.');
+      throw new Refusal(400, 'Use uppercase letters, digits and underscores. Start with a letter or underscore.');
     }
     if (this.exists(project, name)) {
       throw new Refusal(409, `/${project}/${name} already exists.`);
@@ -388,7 +388,7 @@ export class SecretStore {
     }
     const empty = [...entries].filter(([, value]) => !value.trim()).map(([name]) => name);
     if (empty.length) {
-      throw new Refusal(400, `Empty values for ${empty.join(', ')}.`);
+      throw new Refusal(400, `Enter values for ${empty.join(', ')}.`);
     }
     if (!preview) {
       this.change(project, () => {

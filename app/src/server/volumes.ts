@@ -19,20 +19,20 @@ export async function inside(name: string, relative: string, volumes = path.join
   check(name);
   const root = path.join(volumes, name, '_data');
   if (!(await lstat(root).catch(() => undefined))?.isDirectory()) {
-    throw new Refusal(404, `There is no volume ${name}.`);
+    throw new Refusal(404, `Volume ${name} not found.`);
   }
   const target = path.resolve(root, relative);
   if (target !== root && !target.startsWith(root + path.sep)) {
-    throw new Refusal(403, 'Path leads out of the volume.');
+    throw new Refusal(403, 'Choose a path inside the volume.');
   }
   let current = root;
   for (const part of path.relative(root, target).split(path.sep).filter(Boolean)) {
     current = path.join(current, part);
     const info = await lstat(current).catch(() => {
-      throw new Refusal(404, `There is no ${relative} in ${name}.`);
+      throw new Refusal(404, `${relative} not found in ${name}.`);
     });
     if (info.isSymbolicLink()) {
-      throw new Refusal(403, 'Path leads out of the volume.');
+      throw new Refusal(403, 'Choose a path without symbolic links.');
     }
   }
   return target;

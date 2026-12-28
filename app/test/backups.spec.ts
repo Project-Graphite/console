@@ -36,8 +36,8 @@ describe('schedule', () => {
     expect(await readSchedule(base)).toEqual(defaultSchedule);
     await writeSchedule({ enabled: false, everyHours: 12, hour: 1, keepDays: 30 }, 'amr', base);
     expect(await readSchedule(base)).toEqual({ enabled: false, everyHours: 12, hour: 1, keepDays: 30 });
-    await expect(writeSchedule({ enabled: true, everyHours: 5, hour: 1, keepDays: 30 }, 'amr', base)).rejects.toThrow('A schedule is');
-    await expect(writeSchedule({ enabled: true, everyHours: 24, hour: 24, keepDays: 30 }, 'amr', base)).rejects.toThrow('A schedule is');
+    await expect(writeSchedule({ enabled: true, everyHours: 5, hour: 1, keepDays: 30 }, 'amr', base)).rejects.toThrow('Set on or off');
+    await expect(writeSchedule({ enabled: true, everyHours: 24, hour: 24, keepDays: 30 }, 'amr', base)).rejects.toThrow('Set on or off');
   });
 
   it('raises no late-backup alert while backups are off, and allows the whole period plus two hours', async () => {
@@ -76,7 +76,7 @@ describe('backups', () => {
     writeFileSync(path.join(base, '.requests', `${id}.result`), JSON.stringify({ action: 'run', project: 'strata', by: 'amr', ok: false, output: 'boom', at: '2026-11-05T03:00:00Z' }));
     rmSync(path.join(base, '.requests', `${id}.request`));
     expect((await requests(base)).map((entry) => [entry.state, entry.output])).toEqual([['failed', 'boom']]);
-    await expect(order('restore', 'strata', 'amr', 'missing.tar', base)).rejects.toThrow('There is no strata/missing.tar.');
+    await expect(order('restore', 'strata', 'amr', 'missing.tar', base)).rejects.toThrow('strata/missing.tar not found.');
     await expect(order('run', '../etc', 'amr', undefined, base)).rejects.toThrow('is not a project name');
   });
 

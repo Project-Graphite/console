@@ -197,20 +197,20 @@ describe('SecretStore', () => {
     expect(store.importText('strata', text, false, 'amr')).toEqual(['A', 'B']);
     expect(store.value('strata', 'B')).toBe('two words');
     expect(() => store.importText('strata', 'B=again', false, 'amr')).toThrow('Already in /strata/: B.');
-    expect(() => store.importText('strata', 'C=', false, 'amr')).toThrow('Empty values for C.');
+    expect(() => store.importText('strata', 'C=', false, 'amr')).toThrow('Enter values for C.');
   });
 
   it('refuses bad names, empty values, duplicates and the console project', () => {
     const paths = setup();
     const store = open(paths, key());
-    expect(() => store.create('strata', { name: 'lower', value: 'x' }, 'amr')).toThrow(/capital letters/);
-    expect(() => store.create('strata', { name: '1ST', value: 'x' }, 'amr')).toThrow(/capital letters/);
-    expect(() => store.create('strata', { name: 'EMPTY', value: '   ' }, 'amr')).toThrow('The value cannot be empty.');
-    expect(() => store.create('strata', { name: 'TYPED', type: 'other', value: 'x' }, 'amr')).toThrow('The type is secure or plain.');
+    expect(() => store.create('strata', { name: 'lower', value: 'x' }, 'amr')).toThrow(/uppercase letters/);
+    expect(() => store.create('strata', { name: '1ST', value: 'x' }, 'amr')).toThrow(/uppercase letters/);
+    expect(() => store.create('strata', { name: 'EMPTY', value: '   ' }, 'amr')).toThrow('Enter a value.');
+    expect(() => store.create('strata', { name: 'TYPED', type: 'other', value: 'x' }, 'amr')).toThrow('Choose Secure or Plain.');
     expect(() => store.create('console', { name: 'SECRETS_KEY', value: 'x' }, 'amr')).toThrow(/console\.env/);
     store.create('strata', { name: 'ONCE', value: 'x' }, 'amr');
     expect(() => store.create('strata', { name: 'ONCE', value: 'y' }, 'amr')).toThrow('/strata/ONCE already exists.');
-    expect(() => store.update('strata', 'MISSING', { value: 'y' }, 'amr')).toThrow('There is no /strata/MISSING.');
+    expect(() => store.update('strata', 'MISSING', { value: 'y' }, 'amr')).toThrow('/strata/MISSING not found.');
     expect(existsSync(path.join(paths.host, 'console.env'))).toBe(false);
   });
 
@@ -245,7 +245,7 @@ describe('env files', () => {
       ['B', 'two'],
       ['C', 'x'],
     ]);
-    expect(() => parseEnv('A=1\nnot a line\n')).toThrow('Line 2 is not NAME=value');
+    expect(() => parseEnv('A=1\nnot a line\n')).toThrow('Line 2 must use NAME=value');
   });
 });
 

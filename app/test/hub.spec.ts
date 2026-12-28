@@ -10,7 +10,7 @@ describe('hubConditions', () => {
   it('alerts when more than one percent of requests fail over the window', () => {
     expect(hubConditions(0, metrics(0.01))).toEqual([]);
     expect(hubConditions(0, metrics(0.025))).toEqual([
-      expect.objectContaining({ key: 'hub:errors', title: 'The hub answers 2.5% of requests with errors' }),
+      expect.objectContaining({ key: 'hub:errors', title: '2.5% of Hub requests failed' }),
     ]);
   });
 

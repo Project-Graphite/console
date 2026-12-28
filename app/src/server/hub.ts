@@ -31,7 +31,7 @@ export function hubConditions(failures: number, metrics: HubMetrics | undefined,
       ? [
           {
             key: 'hub:errors',
-            title: `The hub answers ${percent.toFixed(1)}% of requests with errors`,
+            title: `${percent.toFixed(1)}% of Hub requests failed`,
             detail: `Over ${rules['hub-errors'].threshold}% of ${metrics.requests} requests in the last ${metrics.windowMinutes} minutes; p95 ${metrics.p95Ms ?? 0} ms.`,
             for: rules['hub-errors'].minutes * 60_000,
           },

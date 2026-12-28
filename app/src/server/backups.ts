@@ -64,7 +64,7 @@ export async function writeSchedule(input: unknown, login: string, root = backup
   const { enabled, everyHours, hour, keepDays } = (input ?? {}) as Record<string, unknown>;
   const whole = (value: unknown, least: number, most: number) => Number.isInteger(value) && (value as number) >= least && (value as number) <= most;
   if (typeof enabled !== 'boolean' || !periods.includes(everyHours as number) || !whole(hour, 0, 23) || !whole(keepDays, 1, 90)) {
-    throw new Refusal(400, `A schedule is on or off, every ${periods.join(', ')} hours, at an hour from 0 to 23, kept 1 to 90 days.`);
+    throw new Refusal(400, `Set on or off, an interval (${periods.join(', ')} hours), a UTC start hour (0 to 23) and days to keep (1 to 90).`);
   }
   await mkdir(root, { recursive: true });
   await writeFile(path.join(root, '.schedule.json.partial'), JSON.stringify({ enabled, everyHours, hour, keepDays }));
@@ -172,7 +172,7 @@ export async function order(action: BackupRequest['action'], project: string, by
   }
   if (archive !== undefined) {
     await stat(path.join(root, project, archive)).catch(() => {
-      throw new Refusal(404, `There is no ${project}/${archive}.`);
+      throw new Refusal(404, `${project}/${archive} not found.`);
     });
   }
   const id = randomUUID();
@@ -188,7 +188,7 @@ export async function download(response: ServerResponse, project: string, stamp:
   const file = path.join(root, project, `${stamp}.tar`);
   const size = (
     await stat(file).catch(() => {
-      throw new Refusal(404, `There is no ${project}/${stamp}.tar.`);
+      throw new Refusal(404, `${project}/${stamp}.tar not found.`);
     })
   ).size;
   await audit(login, 'download', project, `${stamp}.tar`, root);
