@@ -276,7 +276,7 @@ async function api(user: User, request: http.IncomingMessage, url: URL) {
   if (rule) {
     await requireOwnerNow(request);
     if (!(rule[1] in ruleKinds)) {
-      throw new Refusal(404, `There is no ${rule[1]} rule.`);
+      throw new Refusal(404, `No ${rule[1]} rule.`);
     }
     const { threshold, minutes, enabled } = (await body(request)) as { threshold?: unknown; minutes?: unknown; enabled?: unknown };
     const number = (value: unknown, most: number) => typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= most;

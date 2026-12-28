@@ -47,14 +47,14 @@ describe('volumes', () => {
 
   it('refuses paths and links that lead out of the volume, and names that are not volumes', async () => {
     const base = volumes();
-    await expect(inside('strata_files-data', '../../secret.txt', base)).rejects.toThrow('leads out of the volume');
+    await expect(inside('strata_files-data', '../../secret.txt', base)).rejects.toThrow('Choose a path inside the volume.');
     await expect(inside('../strata_files-data', '', base)).rejects.toThrow('is not a volume name');
-    await expect(inside('missing', '', base)).rejects.toThrow('There is no volume missing.');
+    await expect(inside('missing', '', base)).rejects.toThrow('Volume missing not found.');
     try {
       symlinkSync(path.join(base, 'secret.txt'), path.join(base, 'strata_files-data', '_data', 'escape'));
     } catch {
       return;
     }
-    await expect(inside('strata_files-data', 'escape', base)).rejects.toThrow('leads out of the volume');
+    await expect(inside('strata_files-data', 'escape', base)).rejects.toThrow('Choose a path without symbolic links.');
   });
 });

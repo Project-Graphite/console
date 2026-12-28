@@ -84,7 +84,7 @@ function Rules({ data, owner, onSaved }: { data: AlertsData; owner: boolean; onS
             <tr>
               <th>Condition</th>
               <th>threshold</th>
-              <th>held for</th>
+              <th>duration</th>
               <th aria-label="save" />
             </tr>
           </thead>
